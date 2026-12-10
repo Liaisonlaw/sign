@@ -355,6 +355,22 @@ var TF = { FR: {
   pl_name: "Project name or type", pl_name_ph: "E.g. spring 2027 campaign, music video, festival…", pl_desc: "What {c} will do on it", pl_city: "City", pl_state: "State / country",
   pl_start: "Start", pl_end: "End", pl_tbd: "Dates to be confirmed", pl_add: "+ Add a project", pl_rm: "Remove", pl_n: "Project {n}", pl_need: "your projects (name, city and dates of each project)"
 }};
+/* Textes du lot G (10/12/2026) : rôle du cabinet, exactitude. */
+Object.assign(TF.FR, {
+  role_note: "<b>Notre rôle :</b> Liaison Law représente {c} et son pétitionnaire dans cette demande de visa. Nous ne vous représentons pas et ne pouvons pas vous donner de conseil juridique : si vous le souhaitez, vous pouvez faire relire ce document par votre propre avocat.",
+  rv_acc: "Je confirme que les informations de ce deal memo sont exactes et correspondent à l'accord entre {c} et moi (ou ma société).",
+  rv_acc_l: "Je confirme que le contenu de cette lettre est exact et reflète mon opinion personnelle.",
+  rv_acc_need: "Cochez la case de confirmation pour continuer.",
+  dates_h: "Indicatives. Le visa peut couvrir jusqu'à 3 ans."
+});
+Object.assign(TF.EN, {
+  role_note: "<b>Our role:</b> Liaison Law represents {c} and the petitioner in this visa petition. We do not represent you and cannot give you legal advice: if you wish, you can have this document reviewed by your own lawyer.",
+  rv_acc: "I confirm that the information in this deal memo is accurate and reflects the agreement between {c} and me (or my company).",
+  rv_acc_l: "I confirm that the content of this letter is accurate and reflects my personal opinion.",
+  rv_acc_need: "Tick the confirmation box to continue.",
+  dates_h: "Approximate. The visa can cover up to 3 years."
+});
+function roleNote(){ return '<div class="card" style="background:var(--soft);font-size:14px;line-height:1.5">'+t('role_note',{c:esc(D.client.short)})+'</div>'; }
 /* Textes du lot E (10/12/2026) : photo sur téléphone / QR code sur ordinateur, papier à en-tête, Word. */
 Object.assign(T.FR, {
   lh: "Votre papier à en-tête (recommandé)",
@@ -498,6 +514,7 @@ function renderLetterForm(){
     '<h2 style="margin-top:20px">'+t('howTitle')+'</h2><ol class="steps">'+
     ['ls1','ls2','ls3','ls4'].map(function(k,i){ return '<li><b>'+(i+1)+'</b><span>'+t(k)+'</span></li>'; }).join('')+
     '</ol><p class="note">'+t('autosave')+'</p><div class="progress"><i id="prog"></i></div></div>';
+  h += roleNote();
   h += '<form id="form" novalidate>';
   h += '<div class="card"><h2><span class="num">1</span>'+t('sec1')+'</h2><p class="sub">'+t('lsec1s')+'</p>';
   h += '<div class="row">'+fld('signer_name', inp('signer_name','text',1,'autocomplete="name"'), {req:1})+fld('signer_title', inp('signer_title','text',1), {req:1, label:'l_title', hint:'l_title_h'})+'</div>';
@@ -529,6 +546,7 @@ function renderLetterForm(){
 function renderForm(){
   if (D.kind === 'letter') return renderLetterForm();
   var h = intro();
+  h += roleNote();
   h += '<form id="form" novalidate>';
   /* 1 — vous */
   h += '<div class="card"><h2><span class="num">1</span>'+t('sec1')+'</h2><p class="sub">'+t('sec1s')+'</p>';
@@ -576,7 +594,7 @@ function renderForm(){
   $('#app').innerHTML = h;
 
   load();
-  $('#plAdd').onclick = function(){ var l = readProjects(), last = l[l.length-1] || {}; l.push({ city: last.city || 'Los Angeles', state: last.state || 'CA' }); drawProjects(l); onChange(); };
+  $('#plAdd').onclick = function(){ var l = readProjects(), last = l[l.length-1] || {}; l.push({}); drawProjects(l); onChange(); };
   var f = $('#form');
   f.addEventListener('input', onChange);
   f.addEventListener('change', onChange);
@@ -618,7 +636,7 @@ function fill(a){
 /* ---------- plusieurs projets : une fiche par projet (nom, description, lieu, dates) ---------- */
 function drawProjects(list){
   var box = $('#plist'); if (!box) return;
-  if (!list || !list.length) list = [{ city: 'Los Angeles', state: 'CA' }, { city: 'Los Angeles', state: 'CA' }];
+  if (!list || !list.length) list = [{}, {}];
   box.innerHTML = list.map(function(p, i){
     return '<div class="opt pcard" style="display:block;cursor:default;background:#FBFAF7;margin-top:10px" data-i="'+i+'">'+
       '<div style="display:flex;justify-content:space-between;align-items:center"><b>'+t('pl_n',{n:i+1})+'</b>'+(list.length > 1 ? '<a href="#" class="note" data-prm="'+i+'">'+t('pl_rm')+'</a>' : '')+'</div>'+
@@ -644,7 +662,7 @@ function load(){
   if (!base && D.kind === 'letter') base = { signer_name: D.name, company_name: D.company, country: '' };
   if (!base) {
     base = { signer_name: D.name, company_name: D.company, country: 'United States',
-             loc_city: 'Los Angeles', loc_state: 'CA', start: D.defaults.start, end: D.defaults.end, comp_currency: 'USD', comp_unit: 'project' };
+             comp_currency: 'USD' };
   }
   if (D.kind !== 'letter' && base.sign_as === 'individual' && base.independent === undefined) base.independent = true;
   fill(base);
@@ -894,7 +912,9 @@ function renderReview(){
     '<div style="margin-top:10px"><button class="btn ghost" id="rvLhBtn">'+t('rv_lh_btn')+'</button></div><div id="rvLhMsg"></div></div>';
   if (D.hasPdf) h += '<div class="field"><div class="pdfbox" id="pdfbox"><p class="note" style="text-align:center">'+t('pdfLoading')+'</p></div><p class="note" id="pdfdl"></p></div>';
   h += '<h2 style="margin-top:22px">'+t('rvQ')+'</h2>';
+  h += '<div class="field"><label class="opt"><input type="checkbox" id="rvAcc"><span>'+t(D.kind === 'letter' ? 'rv_acc_l' : 'rv_acc', {c:esc(D.client.short)})+'</span></label></div>';
   h += '<div class="field"><button class="btn" id="okBtn">'+t('rvOk')+'</button></div>';
+  h += '<p class="note" style="margin-top:14px">'+t('role_note',{c:esc(D.client.short)})+'</p>';
   h += '<div class="field"><button class="btn ghost" id="chBtn">'+t('rvChange')+'</button></div>';
   var opts = Object.keys(D.fields||{}).map(function(k){ return '<option value="'+k+'">'+esc(D.fields[k].label[L]||D.fields[k].label.FR)+'</option>'; }).join('') + '<option value="other">'+t('rvOther')+'</option>';
   h += '<div id="chBox" class="hide"><div class="field"><label for="chF">'+t('rvWhich')+'</label><select id="chF">'+opts+'</select></div>'+
@@ -952,11 +972,12 @@ function renderReview(){
       .requestChanges(D.token, reqs);
   };
   $('#okBtn').onclick = function(){
+    if (!$('#rvAcc').checked) { $('#err').innerHTML = '<div class="err">'+t('rv_acc_need')+'</div>'; return; }
     var b = this; b.disabled = true; $('#chBtn').disabled = true; b.innerHTML = '<span class="spin"></span>'+t('sending'); $('#err').innerHTML = '';
     google.script.run
       .withSuccessHandler(function(){ D.mode = 'sign'; D.changesPending = false; window.scrollTo(0,0); render(); })
       .withFailureHandler(function(){ b.disabled = false; $('#chBtn').disabled = false; b.textContent = t('rvOk'); $('#err').innerHTML = '<div class="err">'+t('fail')+'</div>'; })
-      .approveVersion(D.token);
+      .approveVersion(D.token, true);
   };
 }
 
