@@ -325,6 +325,36 @@ EN: {
   needFile: "Add at least one photo or file."
 }};
 
+/* Textes du lot F (10/12/2026) : société au lieu de « en nom propre / société », en-tête pour tous, plusieurs projets. */
+var TF = { FR: {
+  company_name: "Votre société", company_name_h: "Son nom légal, tel qu'il apparaît sur les documents officiels, avec la forme (LLC, Inc., SAS…).",
+  indep: "Je travaille en indépendant, sans société : je signe en mon nom.",
+  lh: "Votre papier à en-tête", lh_h: "Joignez une page vierge de votre papier à en-tête, <b>au format Word de préférence</b> (sinon PDF, ou simplement votre logo en image). Nous rédigerons le deal memo directement dessus : vous n'aurez plus qu'à l'imprimer et le signer. Un deal memo sur papier à en-tête a beaucoup plus de poids dans le dossier.",
+  lh_none: "Je n'ai pas de papier à en-tête pour l'instant.", lh_need: "Joignez votre papier à en-tête, ou cochez « Je n'ai pas de papier à en-tête pour l'instant ».",
+  ty_lh_yes: "<b>Papier à en-tête :</b> bien reçu. Il sera en haut du deal memo : vous n'aurez qu'à l'imprimer et le signer.",
+  ty_lh_no: "<b>Papier à en-tête :</b> le deal memo devra être imprimé sur votre papier à en-tête. Deux possibilités : envoyez-nous une page vierge de votre papier à en-tête (Word de préférence), sur la page de relecture, et nous préparons le document dessus ; ou imprimez-le vous-même sur votre papier au moment de signer.",
+  rv_lh_t: "Votre papier à en-tête", rv_lh: "Envoyez-nous une page vierge de votre papier à en-tête (Word de préférence, sinon PDF ou logo) : nous la plaçons en haut du deal memo, vous n'aurez plus qu'à l'imprimer. Sinon, vous l'imprimerez vous-même sur votre papier.",
+  rv_lh_btn: "Envoyer mon papier à en-tête", rv_lh_ok: "Merci ! Votre en-tête est maintenant en haut du deal memo ci-dessous.", rv_lh_manual: "Merci, c'est reçu. Nous le plaçons en haut du deal memo et vous renvoyons le document.",
+  rv_lh_need: "Choisissez un fichier et cochez la case d'autorisation.",
+  sg3: "Envoyez-nous la version signée, avec votre en-tête, <b>au choix</b> : une photo nette de chaque page prise avec votre téléphone, <b>ou</b> le scan (PDF) du document signé.",
+  pl_t: "Vos projets avec {c}", pl_h: "Une fiche par projet. Si un projet n'a pas encore de date ou de lieu précis, cochez « dates à définir » ou indiquez une ville approximative.",
+  pl_name: "Nom ou type de projet", pl_name_ph: "Ex. : campagne printemps 2027, clip, festival…", pl_desc: "Ce que {c} y fera", pl_city: "Ville", pl_state: "État / pays",
+  pl_start: "Début", pl_end: "Fin", pl_tbd: "Dates à définir", pl_add: "+ Ajouter un projet", pl_rm: "Retirer", pl_n: "Projet {n}", pl_need: "vos projets (nom, ville et dates de chaque projet)"
+}, EN: {
+  company_name: "Your company", company_name_h: "Its legal name, as it appears on official documents, with the entity type (LLC, Inc.…).",
+  indep: "I work independently, without a company: I sign in my own name.",
+  lh: "Your letterhead", lh_h: "Attach a blank page of your letterhead, <b>preferably as a Word file</b> (otherwise PDF, or simply your logo as an image). We will draft the deal memo directly on it: all you'll have to do is print and sign it. A deal memo on letterhead carries much more weight in the petition.",
+  lh_none: "I don't have a letterhead for now.", lh_need: "Attach your letterhead, or tick \"I don't have a letterhead for now\".",
+  ty_lh_yes: "<b>Letterhead:</b> received. It will be at the top of the deal memo: you'll just have to print and sign it.",
+  ty_lh_no: "<b>Letterhead:</b> the deal memo will need to be printed on your letterhead. Two options: send us a blank page of your letterhead (Word preferably) on the review page, and we'll prepare the document on it; or print it yourself on your letterhead when you sign.",
+  rv_lh_t: "Your letterhead", rv_lh: "Send us a blank page of your letterhead (Word preferably, otherwise PDF or logo): we'll place it at the top of the deal memo, so you just have to print it. Otherwise, you'll print it yourself on your letterhead.",
+  rv_lh_btn: "Send my letterhead", rv_lh_ok: "Thank you! Your letterhead is now at the top of the deal memo below.", rv_lh_manual: "Thank you, received. We'll place it at the top of the deal memo and send you the document again.",
+  rv_lh_need: "Choose a file and tick the authorization box.",
+  sg3: "Send us the signed version, with your letterhead, <b>either</b>: a clear photo of each page taken with your phone, <b>or</b> a scan (PDF) of the signed document.",
+  pl_t: "Your projects with {c}", pl_h: "One card per project. If a project has no fixed date or place yet, tick \"dates to be confirmed\" or give an approximate city.",
+  pl_name: "Project name or type", pl_name_ph: "E.g. spring 2027 campaign, music video, festival…", pl_desc: "What {c} will do on it", pl_city: "City", pl_state: "State / country",
+  pl_start: "Start", pl_end: "End", pl_tbd: "Dates to be confirmed", pl_add: "+ Add a project", pl_rm: "Remove", pl_n: "Project {n}", pl_need: "your projects (name, city and dates of each project)"
+}};
 /* Textes du lot E (10/12/2026) : photo sur téléphone / QR code sur ordinateur, papier à en-tête, Word. */
 Object.assign(T.FR, {
   lh: "Votre papier à en-tête (recommandé)",
@@ -356,6 +386,7 @@ Object.assign(T.EN, {
   camDesk: "Scan this QR code with your phone's camera: the same page opens, and the \"Take a photo\" button there opens the camera. Or, from this computer, choose the scanned file below.",
   dropDesk: "Choose a file (scan, PDF or photo)"
 });
+Object.assign(T.FR, TF.FR); Object.assign(T.EN, TF.EN);
 var MOBILE = (window.matchMedia && matchMedia('(pointer:coarse)').matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 
 /* Textes du lot B (10/12/2026) : 4 étapes, aucun délai annoncé, nouveaux libellés, papier à en-tête. */
@@ -502,12 +533,13 @@ function renderForm(){
   /* 1 — vous */
   h += '<div class="card"><h2><span class="num">1</span>'+t('sec1')+'</h2><p class="sub">'+t('sec1s')+'</p>';
   h += '<div class="row">'+fld('signer_name', inp('signer_name','text',1,'autocomplete="name"'), {req:1})+fld('signer_title', inp('signer_title','text',1), {req:1, hint:'signer_title_h'})+'</div>';
-  h += grp('sign_as', 'sign_as', radios('sign_as', [['individual','sa_me'],['company','sa_co']], 1), {req:1});
-  h += fld('company_name', inp('company_name','text',0,'autocomplete="organization"'), {hint:'company_name_h', req:1, cls:'hide'});
-  h += '<div class="field hide" id="f_letterhead"><label class="lbl" for="lhFile">'+t('lh')+'</label><span class="hint">'+t('lh_h')+'</span>'+
+  h += fld('company_name', inp('company_name','text',0,'autocomplete="organization"'), {hint:'company_name_h', req:1});
+  h += '<div class="field" style="margin-top:-6px"><label class="opt"><input type="checkbox" name="independent" id="independent"><span>'+t('indep')+'</span></label></div>';
+  h += '<div class="field" id="f_letterhead"><label class="lbl" for="lhFile">'+t('lh')+' <span class="req">*</span></label><span class="hint">'+t('lh_h')+'</span>'+
     (D.answers && D.answers.letterhead_file ? '<p class="ok" style="margin:6px 0">'+t('lh_keep')+'</p>' : '')+
-    '<input type="file" id="lhFile" accept="image/png,image/jpeg,application/pdf,.doc,.docx">'+
-    '<label class="opt" style="margin-top:8px"><input type="checkbox" id="lhOk"'+(D.answers && D.answers.letterhead_ok ? ' checked' : '')+'><span>'+t('lh_ok')+'</span></label></div>';
+    '<input type="file" id="lhFile" accept=".docx,.doc,.odt,application/pdf,image/png,image/jpeg">'+
+    '<label class="opt" style="margin-top:8px"><input type="checkbox" id="lhOk"'+(D.answers && D.answers.letterhead_ok ? ' checked' : '')+'><span>'+t('lh_ok')+'</span></label>'+
+    '<label class="opt" style="margin-top:8px"><input type="checkbox" id="lhNone"'+(D.answers && D.answers.letterhead_none ? ' checked' : '')+'><span>'+t('lh_none')+'</span></label></div>';
   h += grp('addr', 'addr', '', {req:1});
   h += fld('street', inp('street','text',1,'autocomplete="street-address"'), {});
   h += '<div class="row3">'+fld('city', inp('city','text',1,'autocomplete="address-level2"'))+fld('state', inp('state','text',0,'autocomplete="address-level1"'))+fld('zip', inp('zip','text',0,'autocomplete="postal-code"'))+'</div>';
@@ -520,9 +552,11 @@ function renderForm(){
   h += grp('frequency', 'frequency', radios('frequency', [['one','f_one'],['recurring','f_recurring'],['monthly','f_monthly'],['other','f_other']], 1), {req:1});
   h += fld('frequency_other', inp('frequency_other'), {cls:'hide'});
   h += fld('projects', '<textarea id="projects" name="projects" data-req="1" style="min-height:140px"></textarea>', {req:1, hint:'projects_h'});
+  h += '<div class="field hide" id="f_plist"><span class="lbl">'+t('pl_t',{c:esc(D.client.short)})+' <span class="req">*</span></span><span class="hint">'+t('pl_h')+'</span><div id="plist"></div>'+
+       '<button type="button" class="btn ghost" id="plAdd" style="margin-top:10px">'+t('pl_add')+'</button></div>';
   h += fld('role', inp('role','text',1), {req:1, hint:'role_h'});
-  h += grp('where', 'where', '<div class="row">'+fld('loc_city', inp('loc_city','text',1))+fld('loc_state', inp('loc_state','text',1))+'</div>', {req:1});
-  h += grp('dates', 'dates', '<div class="row">'+fld('start', inp('start','date',1))+fld('end', inp('end','date',1))+'</div>', {req:1, hint:'dates_h'});
+  h += '<div id="f_onewhere">'+grp('where', 'where', '<div class="row">'+fld('loc_city', inp('loc_city','text',1))+fld('loc_state', inp('loc_state','text',1))+'</div>', {req:1});
+  h += grp('dates', 'dates', '<div class="row">'+fld('start', inp('start','date',1))+fld('end', inp('end','date',1))+'</div>', {req:1, hint:'dates_h'})+'</div>';
   h += grp('comp', 'comp', '<div class="row3">'+
         fld('comp_amount', inp('comp_amount','text',1,'inputmode="decimal" placeholder="5000"'))+
         fld('comp_currency', '<select id="comp_currency" name="comp_currency"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option></select>')+
@@ -542,6 +576,7 @@ function renderForm(){
   $('#app').innerHTML = h;
 
   load();
+  $('#plAdd').onclick = function(){ var l = readProjects(), last = l[l.length-1] || {}; l.push({ city: last.city || 'Los Angeles', state: last.state || 'CA' }); drawProjects(l); onChange(); };
   var f = $('#form');
   f.addEventListener('input', onChange);
   f.addEventListener('change', onChange);
@@ -560,6 +595,12 @@ function collect(){
       else a[el.name] = el.checked;
     } else a[el.name] = el.value;
   });
+  if (D.kind !== 'letter' && $('#plist')) {
+    a.sign_as = a.independent ? 'individual' : 'company';
+    a.letterhead_none = !!($('#lhNone') && $('#lhNone').checked);
+    a.projects_list = a.frequency === 'recurring' ? readProjects() : [];
+    if (a.frequency === 'recurring') a.projects = a.projects_list.map(function(p, i){ return (i+1)+'. '+[p.name, p.desc].filter(String).join(' : '); }).join('\n');
+  }
   return a;
 }
 function fill(a){
@@ -574,6 +615,29 @@ function fill(a){
     });
   });
 }
+/* ---------- plusieurs projets : une fiche par projet (nom, description, lieu, dates) ---------- */
+function drawProjects(list){
+  var box = $('#plist'); if (!box) return;
+  if (!list || !list.length) list = [{ city: 'Los Angeles', state: 'CA' }, { city: 'Los Angeles', state: 'CA' }];
+  box.innerHTML = list.map(function(p, i){
+    return '<div class="opt pcard" style="display:block;cursor:default;background:#FBFAF7;margin-top:10px" data-i="'+i+'">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center"><b>'+t('pl_n',{n:i+1})+'</b>'+(list.length > 1 ? '<a href="#" class="note" data-prm="'+i+'">'+t('pl_rm')+'</a>' : '')+'</div>'+
+      '<div class="field"><label class="lbl">'+t('pl_name')+'</label><input type="text" data-pk="name" value="'+esc(p.name||'')+'" placeholder="'+esc(t('pl_name_ph'))+'"></div>'+
+      '<div class="field"><label class="lbl">'+t('pl_desc',{c:esc(D.client.short)})+'</label><textarea data-pk="desc" style="min-height:70px">'+esc(p.desc||'')+'</textarea></div>'+
+      '<div class="row"><div class="field"><label class="lbl">'+t('pl_city')+'</label><input type="text" data-pk="city" value="'+esc(p.city||'')+'"></div>'+
+      '<div class="field"><label class="lbl">'+t('pl_state')+'</label><input type="text" data-pk="state" value="'+esc(p.state||'')+'"></div></div>'+
+      '<div class="row pdates'+(p.tbd ? ' hide' : '')+'"><div class="field"><label class="lbl">'+t('pl_start')+'</label><input type="date" data-pk="start" value="'+esc(p.start||'')+'"></div>'+
+      '<div class="field"><label class="lbl">'+t('pl_end')+'</label><input type="date" data-pk="end" value="'+esc(p.end||'')+'"></div></div>'+
+      '<label class="opt" style="margin-top:6px"><input type="checkbox" data-pk="tbd"'+(p.tbd ? ' checked' : '')+'><span>'+t('pl_tbd')+'</span></label></div>';
+  }).join('');
+  $$('[data-prm]', box).forEach(function(a){ a.onclick = function(e){ e.preventDefault(); var l = readProjects(); l.splice(+a.getAttribute('data-prm'), 1); drawProjects(l); onChange(); }; });
+  $$('[data-pk="tbd"]', box).forEach(function(c){ c.onchange = function(){ c.closest('.pcard').querySelector('.pdates').classList.toggle('hide', c.checked); }; });
+}
+function readProjects(){
+  return $$('#plist .pcard').map(function(card){
+    var o = {}; $$('[data-pk]', card).forEach(function(el){ o[el.getAttribute('data-pk')] = el.type === 'checkbox' ? el.checked : el.value.trim(); }); return o;
+  });
+}
 function load(){
   var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
   var base = saved || D.answers;
@@ -582,13 +646,16 @@ function load(){
     base = { signer_name: D.name, company_name: D.company, country: 'United States',
              loc_city: 'Los Angeles', loc_state: 'CA', start: D.defaults.start, end: D.defaults.end, comp_currency: 'USD', comp_unit: 'project' };
   }
+  if (D.kind !== 'letter' && base.sign_as === 'individual' && base.independent === undefined) base.independent = true;
   fill(base);
+  if (D.kind !== 'letter') drawProjects(base.projects_list);
 }
 var saveTimer;
 function onChange(silent){
   var a = collect();
-  toggle('f_company_name', a.sign_as === 'company');
-  toggle('f_letterhead', a.sign_as === 'company' && D.kind !== 'letter');
+  toggle('f_company_name', !a.independent);
+  var multi = a.frequency === 'recurring';
+  toggle('f_plist', multi); toggle('f_projects', !multi); toggle('f_onewhere', !multi);
   toggle('f_frequency_other', a.frequency === 'other');
   toggle('f_comp_unit_other', a.comp_unit === 'other');
   var pl = $('#f_projects label'), ph = $('#f_projects .hint'), one = a.frequency === 'one';
@@ -611,14 +678,19 @@ function required(a){
     return rl.map(function(x){ return { k: x[0], ok: x[1] }; });
   }
   var r = [
-    ['signer_name', !!a.signer_name], ['signer_title', !!a.signer_title], ['sign_as', !!a.sign_as],
+    ['signer_name', !!a.signer_name], ['signer_title', !!a.signer_title],
     ['street', !!a.street], ['city', !!a.city], ['country', !!a.country], ['email', /.+@.+\..+/.test(a.email||'')], ['phone', !!a.phone],
-    ['activity', !!a.activity], ['role', !!a.role], ['projects', !!a.projects],
-    ['loc_city', !!a.loc_city], ['start', !!a.start], ['end', !!a.end], ['frequency', !!a.frequency],
+    ['activity', !!a.activity], ['role', !!a.role], ['frequency', !!a.frequency],
     ['comp_amount', !!a.comp_amount || (a.comp_unit === 'other' && !!a.comp_unit_other) || !!a.comp_notes],
     ['ack_o1', !!a.ack_o1], ['ack_agent', !!a.ack_agent]
   ];
-  if (a.sign_as === 'company') r.push(['company_name', !!a.company_name]);
+  if (!a.independent) r.push(['company_name', !!a.company_name]);
+  if (a.frequency === 'recurring') {
+    var pl = a.projects_list || [];
+    r.push(['plist', pl.length > 0 && pl.every(function(p){ return (p.name || p.desc) && p.city && (p.tbd || p.start); })]);
+  } else r.push(['projects', !!a.projects], ['loc_city', !!a.loc_city], ['start', !!a.start], ['end', !!a.end]);
+  var lhHave = !!(D.answers && D.answers.letterhead_file) || !!($('#lhFile') && $('#lhFile').files && $('#lhFile').files[0]);
+  r.push(['letterhead', lhHave || !!a.letterhead_none]);
   return r.map(function(x){ return { k: x[0], ok: x[1] }; });
 }
 var NAMES = { addr:'addr' };
@@ -627,7 +699,7 @@ function submit(){
   var miss = required(a).filter(function(r){ return !r.ok; });
   $$('.field').forEach(function(el){ el.style.outline = ''; });
   if (miss.length) {
-    var labels = miss.map(function(m){ var k = m.k; var qi = (D.questions||[]).map(function(q){return q.id;}).indexOf(k); if (qi >= 0) return (L==='FR'?'question ':'question ')+(qi+1); if (k==='comp_amount') k='comp'; if (k==='ack_l') k='sec3'; if (k==='ack_o1'||k==='ack_agent') k='sec3'; return t(k).replace(/<[^>]+>/g,''); });
+    var labels = miss.map(function(m){ var k = m.k; var qi = (D.questions||[]).map(function(q){return q.id;}).indexOf(k); if (qi >= 0) return (L==='FR'?'question ':'question ')+(qi+1); if (k==='comp_amount') k='comp'; if (k==='plist') return t('pl_need'); if (k==='letterhead') return t('lh'); if (k==='ack_l') k='sec3'; if (k==='ack_o1'||k==='ack_agent') k='sec3'; return t(k).replace(/<[^>]+>/g,''); });
     labels = labels.filter(function(x,i){ return labels.indexOf(x) === i; });
     $('#err').innerHTML = '<div class="err">'+esc(t('missing',{list: labels.join(', ')}))+'</div>';
     var el = document.getElementById('f_'+miss[0].k) || document.getElementById(miss[0].k);
@@ -635,13 +707,12 @@ function submit(){
     return;
   }
   var lhF = $('#lhFile') && $('#lhFile').files[0], lhOk = $('#lhOk') && $('#lhOk').checked;
-  if (a.sign_as === 'company' && lhF && !lhOk) { $('#err').innerHTML = '<div class="err">'+esc(t('lh_need_ok'))+'</div>'; return; }
+  if (lhF && !lhOk) { $('#err').innerHTML = '<div class="err">'+esc(t('lh_need_ok'))+'</div>'; return; }
   if (D.answers && D.answers.letterhead_file && !lhF) { a.letterhead_file = D.answers.letterhead_file; }
-  if (a.letterhead_file || lhF) a.letterhead_ok = !!lhOk;
-  if (a.sign_as !== 'company') { delete a.letterhead_file; delete a.letterhead_ok; }
+  if (a.letterhead_file || lhF) { a.letterhead_ok = !!lhOk; a.letterhead_none = false; }
   var b = $('#sendBtn'); b.disabled = true; b.innerHTML = '<span class="spin"></span>'+t('sending');
   $('#err').innerHTML = '';
-  if (a.sign_as === 'company' && lhF) {
+  if (lhF) {
     b.innerHTML = '<span class="spin"></span>'+t('lh_up');
     return prep(lhF).then(function(p){
       google.script.run.withSuccessHandler(function(r){ a.letterhead_file = r.id; $('#lhFile').value = ''; D.answers = Object.assign({}, D.answers || {}, {letterhead_file: r.id, letterhead_ok: true}); sendAnswers(a, b); })
@@ -658,6 +729,7 @@ function sendAnswers(a, b){
       D.answers = a;
       window.scrollTo(0,0);
       $('#app').innerHTML = '<div class="card"><h1>'+esc(t('thanks',{first:first()}))+'</h1><p>'+t(D.kind==='letter'?'lthanks2':'thanks2')+'</p>'+
+        (D.kind !== 'letter' ? '<div style="background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:14px">'+t(a.letterhead_file ? 'ty_lh_yes' : 'ty_lh_no')+'</div>' : '')+
         '<p style="margin-top:18px"><button class="btn ghost" id="editBtn">'+t('edit')+'</button></p></div>';
       $('#editBtn').onclick = function(){ window.__showForm = true; renderForm(); fill(D.answers); onChange(true); };
     })
@@ -815,6 +887,11 @@ function renderReview(){
   if (D.changes && D.changes.length) h += '<div class="field"><span class="lbl">'+t('rvSince',{p:(D.version||2)-1})+'</span><div style="border:1.5px solid var(--ink);border-radius:8px;overflow:hidden">'+
     D.changes.map(function(c,i){ return '<div style="display:grid;grid-template-columns:120px 1fr;gap:10px;padding:9px 12px;'+(i?'border-top:1px solid var(--soft-2);':'')+'font-size:15px"><span style="color:var(--muted)">'+esc(c[0][L]||c[0].FR)+'</span><span><s style="color:var(--muted)">'+esc(c[1])+'</s> → <b>'+esc(c[2])+'</b></span></div>'; }).join('')+'</div></div>';
   if (D.note) h += '<div class="field"><span class="lbl">'+t('rvNote')+'</span><div style="background:var(--soft);border-radius:8px;padding:10px 12px;white-space:pre-line">'+esc(D.note)+'</div></div>';
+  var RA = D.answers || {};
+  if (D.kind !== 'letter' && !RA.letterhead_file) h += '<div class="field" id="rvLh" style="background:var(--soft);border-radius:10px;padding:14px"><b>'+t('rv_lh_t')+'</b><p class="note" style="margin:6px 0 10px">'+t('rv_lh')+'</p>'+
+    '<input type="file" id="rvLhFile" accept=".docx,.doc,.odt,application/pdf,image/png,image/jpeg">'+
+    '<label class="opt" style="margin-top:8px;background:#fff"><input type="checkbox" id="rvLhOk"><span>'+t('lh_ok')+'</span></label>'+
+    '<div style="margin-top:10px"><button class="btn ghost" id="rvLhBtn">'+t('rv_lh_btn')+'</button></div><div id="rvLhMsg"></div></div>';
   if (D.hasPdf) h += '<div class="field"><div class="pdfbox" id="pdfbox"><p class="note" style="text-align:center">'+t('pdfLoading')+'</p></div><p class="note" id="pdfdl"></p></div>';
   h += '<h2 style="margin-top:22px">'+t('rvQ')+'</h2>';
   h += '<div class="field"><button class="btn" id="okBtn">'+t('rvOk')+'</button></div>';
@@ -841,6 +918,21 @@ function renderReview(){
     $$('[data-rm]').forEach(function(a){ a.onclick = function(e){ e.preventDefault(); reqs.splice(+a.getAttribute('data-rm'),1); drawReqs(); }; });
   }
   loadPdf('pdfbox');
+  if ($('#rvLhBtn')) $('#rvLhBtn').onclick = function(){
+    var fl = $('#rvLhFile').files[0], b = this;
+    if (!fl || !$('#rvLhOk').checked) { $('#rvLhMsg').innerHTML = '<div class="err">'+t('rv_lh_need')+'</div>'; return; }
+    b.disabled = true; b.innerHTML = '<span class="spin"></span>'+t('lh_up'); $('#rvLhMsg').innerHTML = '';
+    var fail = function(){ b.disabled = false; b.textContent = t('rv_lh_btn'); $('#rvLhMsg').innerHTML = '<div class="err">'+t('fail')+'</div>'; };
+    prep(fl).then(function(pf){
+      google.script.run.withSuccessHandler(function(r){
+        google.script.run.withSuccessHandler(function(res){
+          D.answers = Object.assign({}, D.answers || {}, { letterhead_file: r.id, letterhead_ok: true, letterhead_in: !!(res && res.inserted) });
+          $('#rvLh').innerHTML = '<p class="ok" style="margin:0">'+t(res && res.inserted ? 'rv_lh_ok' : 'rv_lh_manual')+'</p>';
+          if (res && res.inserted && $('#pdfbox')) { $('#pdfbox').innerHTML = '<p class="note" style="text-align:center">'+t('pdfLoading')+'</p>'; loadPdf('pdfbox'); }
+        }).withFailureHandler(fail).setLetterhead(D.token, r.id);
+      }).withFailureHandler(fail).uploadLetterhead(D.token, pf);
+    }, fail);
+  };
   $('#chBtn').onclick = function(){ $('#chBox').classList.remove('hide'); this.classList.add('hide'); fieldInput(); };
   $('#chF').onchange = fieldInput;
   $('#chAdd').onclick = function(){
