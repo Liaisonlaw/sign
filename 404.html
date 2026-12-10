@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Liaison Law</title>
+<link rel="icon" href="https://static.wixstatic.com/media/e4b79b_b731abec90fe4524bf6b441f8c9329e9~mv2.png/v1/fill/w_64,h_64,al_c,q_90/LiaisonLawSymbol.png">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2EFE9; --paper:#FFFFFF; --ink:#0E0E0E; --ink-2:#3A3A3A; --muted:#77736B; --soft:#E7E3DA; --soft-2:#DAD5CA;
+  --red:#B4432B; --red-bg:#F5DDD4; --sage:#2F6B4A; --sage-bg:#DCE9DF; --ochre:#9A6512; --ochre-bg:#F4E6C6;
+  --r:10px; --font:"Bricolage Grotesque","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:22px 18px 80px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo{width:42px;height:42px;flex:none}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.brand b{font-size:17px;letter-spacing:-.01em}
+.brand i{color:var(--muted);font-size:12.5px}
+.sp{flex:1}
+.lang{display:flex;flex:none;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:var(--soft);padding:6px 11px;font:inherit;font-size:13px;cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff}
+.card{background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--r);padding:28px 26px;margin-bottom:18px}
+h1{font-size:34px;line-height:1.08;letter-spacing:-.02em;margin:0 0 6px}
+h2{font-size:22px;letter-spacing:-.015em;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2 .num{display:inline-grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);border-radius:50%;font-size:14px;flex:none}
+.sub{color:var(--ink-2);font-style:italic;margin:0 0 18px}
+.intro p{margin:0 0 12px}
+.steps{list-style:none;padding:0;margin:16px 0 4px;display:grid;gap:8px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:8px;padding:10px 12px}
+.steps li>b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12.5px}
+.note{font-size:13.5px;color:var(--muted)}
+.field{margin:18px 0 0}
+.field>label,.field>.lbl{display:block;font-weight:500;margin-bottom:6px}
+.hint{display:block;font-size:13.5px;color:var(--muted);font-weight:400;margin-top:-2px;margin-bottom:7px}
+.req{color:var(--red)}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],select,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:#FBFAF7;border:1.5px solid var(--ink);border-radius:8px;padding:11px 12px;outline:none;-webkit-appearance:none;appearance:none}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{background:#fff;box-shadow:0 0 0 3px var(--soft-2)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+@media(max-width:560px){.brand i{display:none}.row,.row3{grid-template-columns:1fr}.card{padding:22px 16px}h1{font-size:28px}}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--soft-2);border-radius:8px;padding:10px 12px;cursor:pointer;background:#FBFAF7}
+.opt:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.opt input[type=radio],.opt input[type=checkbox]{margin-top:4px;accent-color:#0E0E0E;width:17px;height:17px;flex:none}
+.opt span small{display:block;color:var(--muted);font-size:13px}
+.hide{display:none!important}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:9px;padding:14px 20px;font:inherit;font-size:16px;font-weight:500;cursor:pointer;width:100%}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.err{background:var(--red-bg);color:var(--red);border-radius:8px;padding:10px 12px;margin-top:14px;font-size:14px}
+.ok{background:var(--sage-bg);color:var(--sage);border-radius:8px;padding:12px 14px}
+.saved{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:7px 13px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none}
+.saved.on{opacity:.85}
+.progress{height:6px;background:var(--soft);border-radius:4px;overflow:hidden;margin:16px 0 0}
+.progress i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.drop{display:block;border:1.5px dashed var(--ink);border-radius:var(--r);padding:26px 16px;text-align:center;background:#FBFAF7;cursor:pointer}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.thumbs div{width:92px;height:120px;border:1.5px solid var(--ink);border-radius:6px;background:#eee center/cover no-repeat;display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.pdfbox{border:1.5px solid var(--ink);border-radius:8px;background:#E7E3DA;padding:8px;max-height:70vh;overflow:auto}
+.pdfbox canvas{display:block;width:100%;height:auto;margin:0 auto 8px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.tips div{background:var(--soft);border-radius:8px;padding:9px 8px;font-size:13px;text-align:center}
+@media(max-width:560px){.tips{grid-template-columns:1fr 1fr}}
+.spin{width:18px;height:18px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;display:inline-block;animation:s 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <svg class="logo" viewBox="0 0 64 64" fill="none" stroke="#0E0E0E" stroke-width="2.2" stroke-linejoin="round" aria-label="Liaison">
+      <path d="M12 8h6a4 4 0 0 1 4 4v30h16a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/>
+      <path d="M52 56h-6a4 4 0 0 1-4-4V22H26a4 4 0 0 1-4-4v-6a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v40a4 4 0 0 1-4 4z"/>
+    </svg>
+    <div class="brand"><b>Liaison Law</b></div>
+    <div class="sp"></div>
+    <div class="lang"><button data-l="FR">FR</button><button data-l="EN">EN</button></div>
+  </div>
+
+  <div id="app"><div class="card"><p class="note" style="text-align:center">Chargement… · Loading…</p></div></div>
+  <footer>Liaison Law PLLC · 418 Broadway #8267, Albany, NY 12207 · contact@liaisonlawfirm.com</footer>
+</div>
+<div class="saved" id="saved"></div>
+
+<script type="text/plain" id="appcode">
+var D = window.__D;
+var L = (D && D.lang) || 'FR';
+var KEY = 'liaison-dm-' + (D.token || 'x');
+
+var T = {
+FR: {
+  tagline: "liaison (n.f.) — ce qui relie deux éléments, ce qui crée un pont entre eux.",
+  bad: "Ce lien ne fonctionne pas. Vérifiez qu'il est complet, ou écrivez-nous à contact@liaisonlawfirm.com.",
+  title: "Votre deal memo pour {c}",
+  hello: "Bonjour {first},",
+  i1: "Merci de prendre quelques minutes pour nous aider. Nous sommes <b>Liaison Law</b>, le cabinet d'avocats qui accompagne {cf} dans sa demande de visa <b>{v}</b> pour les États-Unis.",
+  i2: "Pour ce dossier, nous préparons pour vous un <b>deal memo</b>. C'est une lettre d'intention : il indique que vous souhaitez travailler avec {c} aux États-Unis et dans quelles conditions.",
+  i3: "<b>Vous n'avez rien à rédiger.</b> Répondez simplement aux questions ci-dessous, avec vos mots, en français ou en anglais. Les informations que vous nous donnez nous servent à rédiger le deal memo, en anglais.",
+  howTitle: "Comment ça se passe",
+  s1: "Vous remplissez ce questionnaire (10 minutes environ).",
+  s2: "Nous préparons votre deal memo en même temps que ceux des autres partenaires de {c}, pour que tout le dossier soit cohérent. Comptez une à deux semaines : vous ne le recevrez donc pas tout de suite.",
+  s3: "Vous recevez un mail. Vous lisez le deal memo sur cette même page, puis vous le validez ou nous demandez une modification.",
+  s4: "Une fois validé, vous l'imprimez, le signez et le datez à la main, puis vous nous envoyez une photo nette prise avec votre téléphone, ici aussi.",
+  s5: "{c} contresigne et nous vous envoyons la version finale.",
+  autosave: "Vos réponses sont gardées sur cet appareil au fur et à mesure : vous pouvez fermer la page et revenir plus tard avec le même lien.",
+  sec1: "Vous", sec1s: "Pour l'en-tête et la signature du deal memo.",
+  signer_name: "Votre nom complet", signer_title: "Votre fonction", signer_title_h: "Par ex. fondateur, CEO, directeur artistique, coach sportif…",
+  sign_as: "Vous signez…", sa_me: "En mon nom personnel", sa_co: "Au nom de ma société",
+  company_name: "Nom légal de la société", company_name_h: "Tel qu'il apparaît sur les documents officiels, avec la forme (LLC, Inc., SAS…).",
+  addr: "Adresse", street: "Numéro et rue", city: "Ville", state: "État / région", zip: "Code postal", country: "Pays",
+  email: "Email", phone: "Téléphone",
+  letterhead: "Avez-vous un papier à en-tête (logo, coordonnées) ?", yes: "Oui", no: "Non",
+  letterhead_h: "C'est mieux s'il y en a un, mais ce n'est pas obligatoire.",
+  activity: "En deux ou trois phrases, que faites-vous ?", activity_h: "Votre activité, votre entreprise, ce qui vous occupe aujourd'hui. Cela nous aide à présenter le deal memo.",
+  sec2: "Votre projet avec {c}", sec2s: "Ce que vous prévoyez de faire ensemble aux États-Unis.",
+  role: "Quel sera le rôle de {c} dans vos projets ?", role_h: "Avec vos mots, sans chercher de titre précis. Par ex. direction artistique, création de visuels, photo et vidéo, contenus pour les réseaux…",
+  r_art_director: "Directeur artistique", r_graphic: "Graphiste", r_visual: "Artiste visuel", r_photo_video: "Photo et vidéo",
+  r_motion: "Motion design / montage vidéo", r_social: "Contenus pour les réseaux sociaux", r_other: "Autre",
+  role_other: "Précisez",
+  projects: "Décrivez les projets", projects_h: "Ce que {c} va créer pour vous, pour quoi faire (campagnes, réseaux sociaux, événements, pochettes, vidéos…), et tout nom de projet déjà prévu. Quelques lignes suffisent.",
+  where: "Où le travail aura-t-il lieu ?", loc_city: "Ville", loc_state: "État",
+  dates: "Dates prévues", dates_h: "Indicatives. Par défaut : de février 2027 à janvier 2030 (le visa peut couvrir jusqu'à 3 ans).",
+  start: "Début", end: "Fin",
+  frequency: "À quel rythme ?", f_one: "Un projet ponctuel", f_recurring: "Plusieurs projets, au fil de l'eau", f_monthly: "Une mission régulière, chaque mois", f_other: "Autre",
+  frequency_other: "Précisez",
+  comp: "Rémunération prévue pour {c}", comp_h: "Une estimation suffit. Le montant doit correspondre à ce que vous avez convenu avec {c}.",
+  comp_amount: "Montant", comp_currency: "Devise", comp_unit: "Par…",
+  u_day: "jour", u_project: "projet", u_month: "mois", u_total: "forfait total", u_other: "autre",
+  comp_unit_other: "Précisez", comp_notes: "Précisions (facultatif)", comp_notes_h: "Par ex. frais de déplacement pris en charge, montant variable selon le projet…",
+  sec3: "Dernières vérifications", sec3s: "",
+  ack_o1: "Je comprends que ce deal memo ne s'applique que si le visa {v} de {c} est approuvé, et que {c} ne commencera qu'une fois autorisé à travailler aux États-Unis.",
+  ack_agent: "Je sais qu'un agent déposera la demande de visa de {c}. Son nom sera indiqué dans la version finale du deal memo.",
+  comments: "Autre chose à nous dire ? (facultatif)",
+  send: "Envoyer mes réponses", sending: "Envoi en cours…",
+  missing: "Il manque quelques réponses : {list}.",
+  fail: "L'envoi n'a pas marché. Réessayez dans un instant, ou écrivez-nous à contact@liaisonlawfirm.com.",
+  thanks: "Merci {first} !", thanks2: "Nous avons bien reçu vos réponses. Vous ne recevrez pas le deal memo tout de suite : nous le préparons en même temps que ceux des autres partenaires de {c}, pour que tout le dossier soit cohérent. Comptez une à deux semaines. Nous vous prévenons par mail : vous pourrez alors le lire ici, le valider ou demander une modification, puis le signer. Un mail de confirmation vient de vous être envoyé. Pour corriger une réponse d'ici là, revenez simplement sur ce lien.",
+  edit: "Modifier mes réponses",
+  savedT: "Brouillon enregistré",
+  pdfLoading: "Chargement du document…", pdfMail: "Le document est aussi en pièce jointe du mail que nous vous avons envoyé.",
+  pcTitle: "À signer par vous", pcSub: "Imprimez chaque document, signez-le à la main, puis déposez un scan ou une photo nette.", pcView: "Voir le document",
+  pcTodo: "À signer", pcDone: "Signé ✓", pcSent: "Reçu, merci !", scanTip: "Astuce : sur iPhone, l'app Notes permet de scanner un document (bouton appareil photo › Scanner des documents). Le résultat est plus net qu'une photo.",
+  agTitle: "Documents à signer", agIntro: "Voici les documents à signer pour ce dossier.", agNone: "Rien à signer pour le moment.",
+  bTitle: "Les personnes qui soutiennent votre dossier",
+  bHello: "Bonjour {first},",
+  bI1: "Voici la liste des personnes qui vont signer un deal memo ou une lettre de recommandation pour votre demande de visa {v}. Pour chacune, indiquez-nous son <b>adresse email</b> et son <b>numéro de téléphone</b>.",
+  bMail: "<b>L'adresse email est obligatoire.</b> C'est par mail que nous envoyons à chaque personne son questionnaire, puis le document à relire et à signer. Sans email, nous ne pouvons pas lui envoyer son deal memo ou sa lettre.",
+  bPhone: "Le téléphone nous sert à la relancer (WhatsApp ou appel) si elle ne répond pas.",
+  bProg: "{n}/{t} emails renseignés",
+  bMemos: "Deal memos", bMemosS: "Les partenaires qui prévoient de travailler avec vous aux États-Unis.",
+  bLetters: "Lettres de recommandation", bLettersS: "Les personnes qui attestent de votre parcours et de votre réputation.",
+  bEmail: "Email", bPhoneL: "Téléphone", bPhoneH: "Avec l'indicatif : +33 6…, +1 310…",
+  bNeed: "Email obligatoire", bBad: "Email incomplet",
+  bAdd: "+ Ajouter une personne", bAddT: "Ajouter une personne",
+  bName: "Nom complet", bOrg: "Entreprise ou fonction", bType: "Elle signera…", bTypeM: "un deal memo", bTypeL: "une lettre de recommandation",
+  bHow: "Comment la connaissez-vous ? (facultatif)", bAddOk: "Ajouter", bCancel: "Annuler",
+  bSave: "Enregistrer", bSaved: "C'est enregistré, merci ! Nous contactons ces personnes. Vous pouvez revenir sur cette page à tout moment pour compléter la liste ou voir où en est chacun.",
+  bSavedMiss: "C'est enregistré. Il manque encore {n} email(s) : nous ne pourrons pas contacter ces personnes tant qu'ils ne sont pas renseignés.",
+  bNew: "Nouvelle",
+  bs_todo: "Pas encore contacté", bs_sent: "Questionnaire envoyé", bs_filled: "Réponses reçues", bs_review: "En relecture", bs_approved: "À signer", bs_signed: "Signé ✓",
+  lTitle: "Votre lettre de recommandation pour {c}",
+  li2: "Vous avez accepté de soutenir la demande de visa de {c} par une lettre de recommandation : merci ! <b>Nous avons déjà rédigé la lettre.</b> Il ne manque que ce que vous seul pouvez raconter : ce sont les questions ci-dessous.",
+  li3: "Répondez avec vos mots, en français ou en anglais, aussi simplement que si vous en parliez de vive voix. Les détails concrets (dates, chiffres, exemples) sont ce qui compte le plus. Nous intégrons ensuite vos réponses à la lettre, en anglais.",
+  ls2: "Nous intégrons vos réponses à la lettre. Comptez une à deux semaines : vous ne la recevrez donc pas tout de suite.",
+  ls3: "Vous recevez un mail. Vous lisez la lettre sur cette même page, puis vous la validez ou nous demandez une modification.",
+  ls4: "Une fois validée, vous l'imprimez, la signez et la datez à la main, puis vous nous envoyez une photo nette prise avec votre téléphone, ici aussi.",
+  ls5: "Nous l'ajoutons au dossier de {c}. Merci pour votre soutien !",
+  lsec1s: "Pour l'en-tête et la signature de la lettre.", l_title: "Votre titre ou fonction", l_title_h: "Tel qu'il doit apparaître sous votre signature.",
+  l_org: "Votre organisation", l_org_h: "Entreprise, école, institution… Laissez vide si vous signez à titre personnel.",
+  lsec2: "Ce que vous seul pouvez dire", lsec2s: "{n} questions, tirées de la lettre que nous avons préparée.",
+  lq_h: "Quelques phrases suffisent. Un exemple précis vaut mieux qu'un compliment général.",
+  ack_l: "Je comprends que la lettre sera rédigée en anglais à partir de mes réponses, et que je pourrai la relire avant de la signer.",
+  lthanks2: "Nous avons bien reçu vos réponses. Vous ne recevrez pas la lettre tout de suite : nous l'intégrons au dossier de {c}, comptez une à deux semaines. Nous vous prévenons par mail : vous pourrez alors la lire ici, la valider ou demander une modification, puis la signer. Un mail de confirmation vient de vous être envoyé.",
+  rvSince: "Ce qui a changé depuis la version {p}",
+  rvWhich: "Quel point voulez-vous modifier ?", rvNow: "Aujourd'hui dans le deal memo :", rvNew: "Ce que vous souhaitez à la place", rvWhy: "Pourquoi ? (facultatif)",
+  rvAdd: "Ajouter cette modification", rvList: "Vos demandes", rvSendAll: "Envoyer mes demandes", rvOther: "Autre chose", rvNeedOne: "Ajoutez au moins une demande.", rvNeedVal: "Indiquez ce que vous souhaitez à la place.",
+  rvRemove: "Retirer",
+  rvTitle: "Votre deal memo est prêt à relire", rvVer: "Version {v}",
+  rvIntro: "Merci {first}. Voici le deal memo préparé à partir de vos réponses. Prenez le temps de le lire : rien n'est encore signé.",
+  rvOpen: "Lire le deal memo (PDF)",
+  rvQ: "Tout est correct ?",
+  rvOk: "Oui, tout est bon : je passe à la signature",
+  rvChange: "Je souhaite une modification",
+  rvChangeL: "Qu'est-ce qu'il faut changer ?", rvChangeH: "Dites-le avec vos mots : une date, un montant, la description d'un projet, votre titre…",
+  rvSend: "Envoyer ma demande", rvSent: "Merci, c'est noté. Nous corrigeons le deal memo et vous prévenons par mail dès que la nouvelle version est en ligne, sur cette même page.",
+  rvPending: "Nous avons bien reçu votre demande de modification. La nouvelle version arrive bientôt, sur cette même page.",
+  rvEmpty: "Écrivez votre demande.",
+  signTitle: "Votre deal memo est prêt à signer",
+  signIntro: "Merci {first}. Vous avez validé le deal memo : il ne reste plus qu'à le signer.",
+  dl: "Télécharger le deal memo (PDF)",
+  sg1: "Imprimez le deal memo, sur votre papier à en-tête si vous en avez un.",
+  sg2: "Signez et datez-le <b>à la main</b> (la signature électronique n'est pas acceptée).",
+  sg3: "Prenez une photo nette de chaque page avec votre téléphone, puis déposez-la ci-dessous.",
+  tip1: "☀️ Bonne lumière", tip2: "📄 Page bien à plat", tip3: "🔲 Les 4 coins visibles", tip4: "🔍 Aucun flou",
+  drop: "📷 Prendre une photo ou choisir un fichier", drop_h: "Une photo par page. PDF accepté aussi.",
+  upload: "Envoyer le deal memo signé", uploading: "Envoi de la page {i}/{n}…",
+  signedOk: "C'est reçu, merci ! {c} va contresigner et nous vous enverrons la version finale.",
+  already: "Nous avons déjà reçu votre deal memo signé. Vous pouvez en envoyer une nouvelle photo si besoin.",
+  seeAnswers: "Revoir mes réponses au questionnaire",
+  needFile: "Ajoutez au moins une photo."
+},
+EN: {
+  tagline: "liaison (n.) — what links two things together, what builds a bridge between them.",
+  bad: "This link doesn't work. Check that it's complete, or write to us at contact@liaisonlawfirm.com.",
+  title: "Your deal memo for {c}",
+  hello: "Hi {first},",
+  i1: "Thank you for taking a few minutes to help. We are <b>Liaison Law</b>, the law firm handling the U.S. <b>{v}</b> visa petition of {cf}.",
+  i2: "For this petition, we are preparing a <b>deal memo</b> for you. It is a letter of intent: it states that you plan to work with {c} in the U.S. and on what terms.",
+  i3: "<b>There is nothing to write.</b> Just answer the questions below, in your own words. We use your answers to draft the deal memo.",
+  howTitle: "How it works",
+  s1: "You fill in this questionnaire (about 10 minutes).",
+  s2: "We prepare your deal memo together with those of {c}'s other partners, so the whole petition is consistent. Allow one to two weeks: you won't receive it right away.",
+  s3: "You get an email. You read the deal memo on this same page, then approve it or ask us for a change.",
+  s4: "Once approved, you print it, sign and date it by hand, then send us a clear photo taken with your phone, here too.",
+  s5: "{c} countersigns and we send you the final version.",
+  autosave: "Your answers are kept on this device as you go: you can close the page and come back later with the same link.",
+  sec1: "About you", sec1s: "For the letterhead and the signature block.",
+  signer_name: "Your full name", signer_title: "Your title", signer_title_h: "E.g. founder, CEO, creative director, personal trainer…",
+  sign_as: "You are signing…", sa_me: "In my own name", sa_co: "On behalf of my company",
+  company_name: "Company legal name", company_name_h: "As it appears on official documents, with the entity type (LLC, Inc.…).",
+  addr: "Address", street: "Street address", city: "City", state: "State / region", zip: "ZIP / postcode", country: "Country",
+  email: "Email", phone: "Phone",
+  letterhead: "Do you have letterhead (logo, contact details)?", yes: "Yes", no: "No",
+  letterhead_h: "Better if you do, but not required.",
+  activity: "In two or three sentences, what do you do?", activity_h: "Your work, your company, what you're focused on today. It helps us frame the deal memo.",
+  sec2: "Your project with {c}", sec2s: "What you plan to do together in the U.S.",
+  role: "What will {c}'s role be in your projects?", role_h: "In your own words, no need for a precise title. E.g. art direction, visual design, photo and video, social media content…",
+  r_art_director: "Art director", r_graphic: "Graphic designer", r_visual: "Visual artist", r_photo_video: "Photo and video",
+  r_motion: "Motion design / video editing", r_social: "Social media content", r_other: "Other",
+  role_other: "Please specify",
+  projects: "Describe the projects", projects_h: "What {c} will create for you and what for (campaigns, social media, events, covers, videos…), plus any project names already planned. A few lines are enough.",
+  where: "Where will the work take place?", loc_city: "City", loc_state: "State",
+  dates: "Planned dates", dates_h: "Approximate. Default: February 2027 to January 2030 (the visa can cover up to 3 years).",
+  start: "Start", end: "End",
+  frequency: "How often?", f_one: "A one-time project", f_recurring: "Several projects, as they come", f_monthly: "A regular monthly engagement", f_other: "Other",
+  frequency_other: "Please specify",
+  comp: "Planned compensation for {c}", comp_h: "An estimate is fine. It should match what you have agreed with {c}.",
+  comp_amount: "Amount", comp_currency: "Currency", comp_unit: "Per…",
+  u_day: "day", u_project: "project", u_month: "month", u_total: "flat fee (total)", u_other: "other",
+  comp_unit_other: "Please specify", comp_notes: "Details (optional)", comp_notes_h: "E.g. travel expenses covered, amount varies by project…",
+  sec3: "Final checks", sec3s: "",
+  ack_o1: "I understand this deal memo only applies if {c}'s {v} visa is approved, and that {c} will only start once authorized to work in the U.S.",
+  ack_agent: "I understand that an agent will file {c}'s visa petition. The agent's name will appear in the final version of the deal memo.",
+  comments: "Anything else we should know? (optional)",
+  send: "Send my answers", sending: "Sending…",
+  missing: "A few answers are missing: {list}.",
+  fail: "Sending didn't work. Please try again in a moment, or write to us at contact@liaisonlawfirm.com.",
+  thanks: "Thank you, {first}!", thanks2: "We've received your answers. You won't receive the deal memo right away: we prepare it together with those of {c}'s other partners, so the whole petition is consistent. Allow one to two weeks. We'll let you know by email: you'll then be able to read it here, approve it or ask for a change, then sign it. A confirmation email has just been sent to you. To change an answer in the meantime, just come back to this link.",
+  edit: "Edit my answers",
+  savedT: "Draft saved",
+  pdfLoading: "Loading the document…", pdfMail: "The document is also attached to the email we sent you.",
+  pcTitle: "To sign", pcSub: "Print each document, sign it by hand, then upload a clear scan or photo.", pcView: "View the document",
+  pcTodo: "To sign", pcDone: "Signed ✓", pcSent: "Received, thank you!", scanTip: "Tip: on iPhone, the Notes app can scan a document (camera button › Scan Documents). It's sharper than a photo.",
+  agTitle: "Documents to sign", agIntro: "Here are the documents to sign for {cf}'s {v} petition.", agNone: "Nothing to sign for now.",
+  bTitle: "The people supporting your petition",
+  bHello: "Hi {first},",
+  bI1: "Here is the list of people who will sign a deal memo or a recommendation letter for your {v} visa petition. For each of them, please give us their <b>email address</b> and <b>phone number</b>.",
+  bMail: "<b>The email address is required.</b> We email each person their questionnaire, then the document to review and sign. Without an email, we can't send them their deal memo or letter.",
+  bPhone: "We use the phone number to follow up (WhatsApp or call) if they don't answer.",
+  bProg: "{n}/{t} emails filled in",
+  bMemos: "Deal memos", bMemosS: "The partners who plan to work with you in the U.S.",
+  bLetters: "Recommendation letters", bLettersS: "The people who vouch for your career and reputation.",
+  bEmail: "Email", bPhoneL: "Phone", bPhoneH: "With the country code: +1 310…, +33 6…",
+  bNeed: "Email required", bBad: "Incomplete email",
+  bAdd: "+ Add a person", bAddT: "Add a person",
+  bName: "Full name", bOrg: "Company or title", bType: "They will sign…", bTypeM: "a deal memo", bTypeL: "a recommendation letter",
+  bHow: "How do you know them? (optional)", bAddOk: "Add", bCancel: "Cancel",
+  bSave: "Save", bSaved: "Saved, thank you! We'll contact these people. You can come back to this page any time to complete the list or see where each one stands.",
+  bSavedMiss: "Saved. {n} email(s) are still missing: we can't contact these people until they are filled in.",
+  bNew: "New",
+  bs_todo: "Not contacted yet", bs_sent: "Questionnaire sent", bs_filled: "Answers received", bs_review: "Reviewing", bs_approved: "To sign", bs_signed: "Signed ✓",
+  lTitle: "Your recommendation letter for {c}",
+  li2: "You have agreed to support {c}'s visa petition with a recommendation letter: thank you! <b>We have already drafted the letter.</b> All that's missing is what only you can tell: those are the questions below.",
+  li3: "Answer in your own words, as simply as if you were talking about it. Concrete details (dates, numbers, examples) matter most. We then work your answers into the letter.",
+  ls2: "We work your answers into the letter. Allow one to two weeks: you won't receive it right away.",
+  ls3: "You get an email. You read the letter on this same page, then approve it or ask us for a change.",
+  ls4: "Once approved, you print it, sign and date it by hand, then send us a clear photo taken with your phone, here too.",
+  ls5: "We add it to {c}'s petition. Thank you for your support!",
+  lsec1s: "For the letterhead and the signature block.", l_title: "Your title", l_title_h: "As it should appear under your signature.",
+  l_org: "Your organization", l_org_h: "Company, school, institution… Leave blank if you are signing personally.",
+  lsec2: "What only you can say", lsec2s: "{n} questions, taken from the letter we prepared.",
+  lq_h: "A few sentences are enough. One specific example beats a general compliment.",
+  ack_l: "I understand the letter will be written in English from my answers, and that I will be able to review it before signing.",
+  lthanks2: "We've received your answers. You won't receive the letter right away: we're working it into {c}'s petition, allow one to two weeks. We'll let you know by email: you'll then be able to read it here, approve it or ask for a change, then sign it. A confirmation email has just been sent to you.",
+  rvSince: "What changed since version {p}",
+  rvWhich: "What would you like to change?", rvNow: "Currently in the deal memo:", rvNew: "What you'd like instead", rvWhy: "Why? (optional)",
+  rvAdd: "Add this change", rvList: "Your requests", rvSendAll: "Send my requests", rvOther: "Something else", rvNeedOne: "Add at least one request.", rvNeedVal: "Tell us what you'd like instead.",
+  rvRemove: "Remove",
+  rvTitle: "Your deal memo is ready to review", rvVer: "Version {v}",
+  rvIntro: "Thank you, {first}. Here is the deal memo we prepared from your answers. Take your time to read it: nothing is signed yet.",
+  rvOpen: "Read the deal memo (PDF)",
+  rvQ: "Is everything correct?",
+  rvOk: "Yes, all good: go to signature",
+  rvChange: "I'd like a change",
+  rvChangeL: "What should we change?", rvChangeH: "In your own words: a date, an amount, a project description, your title…",
+  rvSend: "Send my request", rvSent: "Thank you, noted. We'll correct the deal memo and let you know by email as soon as the new version is online, on this same page.",
+  rvPending: "We've received your change request. The new version is coming soon, on this same page.",
+  rvEmpty: "Please write your request.",
+  signTitle: "Your deal memo is ready to sign",
+  signIntro: "Thank you, {first}. You've approved the deal memo: all that's left is to sign it.",
+  dl: "Download the deal memo (PDF)",
+  sg1: "Print the deal memo, on your letterhead if you have one.",
+  sg2: "Sign and date it <b>by hand</b> (electronic signatures are not accepted).",
+  sg3: "Take a clear photo of each page with your phone, then upload it below.",
+  tip1: "☀️ Good light", tip2: "📄 Page flat", tip3: "🔲 All 4 corners", tip4: "🔍 No blur",
+  drop: "📷 Take a photo or choose a file", drop_h: "One photo per page. PDF is fine too.",
+  upload: "Send the signed deal memo", uploading: "Uploading page {i}/{n}…",
+  signedOk: "Received, thank you! {c} will countersign and we'll send you the final version.",
+  already: "We've already received your signed deal memo. You can upload a new photo if needed.",
+  seeAnswers: "See my questionnaire answers",
+  needFile: "Add at least one photo."
+}};
+
+/* Textes du lot E (10/12/2026) : photo sur téléphone / QR code sur ordinateur, papier à en-tête, Word. */
+Object.assign(T.FR, {
+  lh: "Votre papier à en-tête (recommandé)",
+  lh_h: "Joignez votre logo ou votre papier à en-tête : nous le placerons en haut du deal memo, que vous n'aurez plus qu'à imprimer et signer. Un deal memo sur papier à en-tête a beaucoup plus de poids dans le dossier. Formats : image (PNG, JPG) de préférence, PDF ou Word.",
+  lh_ok: "J'autorise Liaison Law à utiliser ce papier à en-tête pour préparer ce deal memo.",
+  lh_keep: "Papier à en-tête déjà reçu. Vous pouvez en envoyer un autre si besoin.",
+  lh_need_ok: "Cochez la case d'autorisation pour que nous utilisions votre papier à en-tête, ou retirez le fichier.",
+  lh_up: "Envoi du papier à en-tête…",
+  dlWord: "Télécharger en Word",
+  dlWord_h: "pour reporter le texte, sans le modifier, sur votre propre papier à en-tête",
+  sg1_lh: "Imprimez le deal memo : votre papier à en-tête est déjà en haut du document.",
+  camPhone: "Sur votre téléphone, ce bouton ouvre directement l'appareil photo.",
+  camDesk_t: "Pour prendre la photo, ouvrez cette page sur votre téléphone",
+  camDesk: "Scannez ce QR code avec l'appareil photo de votre téléphone : la même page s'ouvre, et le bouton « Prendre une photo » y ouvre l'appareil photo. Depuis cet ordinateur, vous pouvez aussi déposer un scan ou un PDF.",
+  dropDesk: "Choisir un fichier (scan, PDF ou photo)"
+});
+Object.assign(T.EN, {
+  lh: "Your letterhead (recommended)",
+  lh_h: "Attach your logo or letterhead: we will place it at the top of the deal memo, so all you have to do is print and sign it. A deal memo on letterhead carries much more weight in the petition. Formats: image (PNG, JPG) preferably, PDF or Word.",
+  lh_ok: "I authorize Liaison Law to use this letterhead to prepare this deal memo.",
+  lh_keep: "Letterhead already received. You can send another one if needed.",
+  lh_need_ok: "Tick the authorization box so we can use your letterhead, or remove the file.",
+  lh_up: "Uploading your letterhead…",
+  dlWord: "Download as Word",
+  dlWord_h: "to paste the text, unchanged, onto your own letterhead",
+  sg1_lh: "Print the deal memo: your letterhead is already at the top of the document.",
+  camPhone: "On your phone, this button opens the camera directly.",
+  camDesk_t: "To take the photo, open this page on your phone",
+  camDesk: "Scan this QR code with your phone's camera: the same page opens, and the \"Take a photo\" button there opens the camera. From this computer, you can also upload a scan or a PDF.",
+  dropDesk: "Choose a file (scan, PDF or photo)"
+});
+var MOBILE = (window.matchMedia && matchMedia('(pointer:coarse)').matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+/* Textes du lot B (10/12/2026) : 4 étapes, aucun délai annoncé, nouveaux libellés, papier à en-tête. */
+Object.assign(T.FR, {
+  s1: "<b>Vous remplissez ce questionnaire</b> — une dizaine de minutes. Soyez le plus précis possible, en particulier sur les projets.",
+  s2: "<b>Vous recevez un email dès que votre deal memo est prêt.</b> Vous le relisez sur cette même page, puis vous le validez ou nous demandez une modification.",
+  s3: "<b>Vous l'imprimez et le signez à la main.</b> Si vous signez au nom d'une société, imprimez-le sur son papier à en-tête.",
+  s4: "<b>{c} contresigne</b>, et nous vous envoyons la version finale signée des deux côtés.",
+  ls1: "<b>Vous répondez à ces quelques questions</b> — une dizaine de minutes. Les détails concrets (dates, chiffres, exemples) comptent le plus.",
+  ls2: "<b>Vous recevez un email dès que votre lettre est prête.</b> Vous la relisez sur cette même page, puis vous la validez ou nous demandez une modification.",
+  ls3: "<b>Vous l'imprimez et la signez à la main.</b> Si vous signez au nom d'une organisation, imprimez-la sur son papier à en-tête.",
+  ls4: "<b>Nous l'ajoutons au dossier de {c}.</b> Merci pour votre soutien !",
+  frequency: "Quel type de collaboration prévoyez-vous avec {c} ?",
+  f_one: "Un projet précis", f_recurring: "Plusieurs projets, au fil des besoins", f_monthly: "Une mission régulière, chaque mois", f_other: "Autre",
+  projects: "Quels projets confiez-vous à {c} ?",
+  projects_h: "Pour chaque projet : ce que c'est (campagne, clip, collection, événement…), ce que {c} y fera, et son nom s'il en a un. Quelques lignes par projet suffisent.",
+  projects1: "Quel projet confiez-vous à {c} ?",
+  projects1_h: "Ce que c'est (campagne, clip, collection, événement…), ce que {c} y fera, et son nom s'il en a un.",
+  role: "Quelle fonction confiez-vous à {c} ?",
+  role_h: "Comme un intitulé de poste : directeur artistique, photographe, réalisateur vidéo… Il s'agit de la fonction de {c}, pas de la vôtre.",
+  thanks2: "Nous avons bien reçu vos réponses et préparons maintenant votre deal memo. Dès qu'il sera prêt, vous recevrez un email avec un lien vers cette page : vous pourrez le relire, le valider ou nous demander une modification, puis le signer. Un email de confirmation vient de vous être envoyé. Pour corriger une réponse d'ici là, revenez simplement sur ce lien.",
+  lthanks2: "Nous avons bien reçu vos réponses et les intégrons maintenant à votre lettre. Dès qu'elle sera prête, vous recevrez un email avec un lien vers cette page : vous pourrez la relire, la valider ou nous demander une modification, puis la signer. Un email de confirmation vient de vous être envoyé. Pour corriger une réponse d'ici là, revenez simplement sur ce lien.",
+  sg1: "Imprimez le deal memo.",
+  sg1_co: "<b>Imprimez le deal memo sur le papier à en-tête de {co}.</b> C'est important : sur papier à en-tête, il a beaucoup plus de poids dans le dossier.",
+  lsg1: "Imprimez la lettre.",
+  lsg1_co: "<b>Imprimez la lettre sur le papier à en-tête de {co}.</b> C'est important : sur papier à en-tête, elle a beaucoup plus de poids dans le dossier.",
+  rvNote: "Ce que nous avons modifié"
+});
+Object.assign(T.EN, {
+  s1: "<b>You fill in this questionnaire</b> — about ten minutes. Be as specific as you can, especially about the projects.",
+  s2: "<b>You get an email as soon as your deal memo is ready.</b> You read it on this same page, then approve it or ask us for a change.",
+  s3: "<b>You print it and sign it by hand.</b> If you sign on behalf of a company, print it on the company's letterhead.",
+  s4: "<b>{c} countersigns</b>, and we send you the final version signed by both sides.",
+  ls1: "<b>You answer these few questions</b> — about ten minutes. Concrete details (dates, numbers, examples) matter most.",
+  ls2: "<b>You get an email as soon as your letter is ready.</b> You read it on this same page, then approve it or ask us for a change.",
+  ls3: "<b>You print it and sign it by hand.</b> If you sign on behalf of an organization, print it on its letterhead.",
+  ls4: "<b>We add it to {c}'s petition.</b> Thank you for your support!",
+  frequency: "What kind of collaboration do you plan with {c}?",
+  f_one: "One specific project", f_recurring: "Several projects, as needs arise", f_monthly: "A regular monthly engagement", f_other: "Other",
+  projects: "What projects will {c} work on?",
+  projects_h: "For each project: what it is (campaign, music video, collection, event…), what {c} will do on it, and its name if it has one. A few lines per project are enough.",
+  projects1: "What project will {c} work on?",
+  projects1_h: "What it is (campaign, music video, collection, event…), what {c} will do on it, and its name if it has one.",
+  role: "What role are you giving {c}?",
+  role_h: "Like a job title: art director, photographer, video director… This is {c}'s role, not yours.",
+  thanks2: "We've received your answers and are now preparing your deal memo. As soon as it's ready, you'll get an email with a link to this page: you'll be able to read it, approve it or ask us for a change, then sign it. A confirmation email has just been sent to you. To change an answer in the meantime, just come back to this link.",
+  lthanks2: "We've received your answers and are now working them into your letter. As soon as it's ready, you'll get an email with a link to this page: you'll be able to read it, approve it or ask us for a change, then sign it. A confirmation email has just been sent to you. To change an answer in the meantime, just come back to this link.",
+  sg1: "Print the deal memo.",
+  sg1_co: "<b>Print the deal memo on {co} letterhead.</b> This matters: on letterhead, it carries much more weight in the petition.",
+  lsg1: "Print the letter.",
+  lsg1_co: "<b>Print the letter on {co} letterhead.</b> This matters: on letterhead, it carries much more weight in the petition.",
+  rvNote: "What we changed"
+});
+
+function t(k, v){ var s = (T[L][k] !== undefined ? T[L][k] : k); v = Object.assign({ c: (D.client&&D.client.short)||'', cf: (D.client&&D.client.full)||'', v: (D.client&&D.client.visa)||'' }, v||{}); if (v) Object.keys(v).forEach(function(x){ s = s.split('{'+x+'}').join(v[x]); }); return s; }
+function first(){ return String(D.name || '').split(' ')[0]; }
+function $(s, r){ return (r||document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ---------- building blocks ---------- */
+function inp(id, type, req, attrs){ return '<input type="'+(type||'text')+'" id="'+id+'" name="'+id+'"'+(req?' data-req="1"':'')+' '+(attrs||'')+'>'; }
+function fld(id, inner, opts){
+  opts = opts || {};
+  return '<div class="field'+(opts.cls?' '+opts.cls:'')+'" id="f_'+id+'"><label for="'+id+'">'+t(opts.label||id)+(opts.req?' <span class="req">*</span>':'')+'</label>'+
+    (opts.hint?'<span class="hint">'+t(opts.hint)+'</span>':'')+inner+'</div>';
+}
+function radios(name, items, req){
+  return '<div class="opts">'+items.map(function(it){
+    return '<label class="opt"><input type="radio" name="'+name+'" value="'+it[0]+'"'+(req?' data-req="1"':'')+'><span>'+t(it[1])+'</span></label>';
+  }).join('')+'</div>';
+}
+function checks(name, items){
+  return '<div class="opts">'+items.map(function(it){
+    return '<label class="opt"><input type="checkbox" name="'+name+'" value="'+it[0]+'"><span>'+t(it[1])+'</span></label>';
+  }).join('')+'</div>';
+}
+function grp(id, labelKey, inner, opts){
+  opts = opts || {};
+  return '<div class="field'+(opts.cls?' '+opts.cls:'')+'" id="f_'+id+'"><span class="lbl">'+t(labelKey)+(opts.req?' <span class="req">*</span>':'')+'</span>'+
+    (opts.hint?'<span class="hint">'+t(opts.hint)+'</span>':'')+inner+'</div>';
+}
+
+/* ---------- views ---------- */
+function render(){
+  document.documentElement.lang = L.toLowerCase();
+  $$('[data-t]').forEach(function(el){ el.innerHTML = t(el.getAttribute('data-t')); });
+  $$('.lang button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-l') === L); });
+  if (!D.ok) { $('#app').innerHTML = '<div class="card"><h1>Oups</h1><p>'+t('bad')+'</p></div>'; return; }
+  if (D.mode === 'beneficiary') return renderBenef();
+  if (D.mode === 'agent') return renderAgent();
+  if (D.mode === 'sign' && !window.__showForm) return renderSign();
+  if (D.mode === 'review' && !window.__showForm) return renderReview();
+  renderForm();
+}
+
+function intro(){
+  return '<div class="card intro"><h1>'+t('title')+'</h1><p class="sub">'+t('hello',{first:esc(first())})+'</p>'+
+    '<p>'+t('i1')+'</p><p>'+t('i2')+'</p><p>'+t('i3')+'</p>'+
+    '<h2 style="margin-top:20px">'+t('howTitle')+'</h2><ol class="steps">'+
+    ['s1','s2','s3','s4'].map(function(k,i){ return '<li><b>'+(i+1)+'</b><span>'+t(k)+'</span></li>'; }).join('')+
+    '</ol><p class="note">'+t('autosave')+'</p><div class="progress"><i id="prog"></i></div></div>';
+}
+
+function renderLetterForm(){
+  var qs = D.questions || [];
+  var h = '<div class="card intro"><h1>'+t('lTitle')+'</h1><p class="sub">'+t('hello',{first:esc(first())})+'</p>'+
+    '<p>'+t('i1')+'</p><p>'+t('li2')+'</p><p>'+t('li3')+'</p>'+
+    '<h2 style="margin-top:20px">'+t('howTitle')+'</h2><ol class="steps">'+
+    ['ls1','ls2','ls3','ls4'].map(function(k,i){ return '<li><b>'+(i+1)+'</b><span>'+t(k)+'</span></li>'; }).join('')+
+    '</ol><p class="note">'+t('autosave')+'</p><div class="progress"><i id="prog"></i></div></div>';
+  h += '<form id="form" novalidate>';
+  h += '<div class="card"><h2><span class="num">1</span>'+t('sec1')+'</h2><p class="sub">'+t('lsec1s')+'</p>';
+  h += '<div class="row">'+fld('signer_name', inp('signer_name','text',1,'autocomplete="name"'), {req:1})+fld('signer_title', inp('signer_title','text',1), {req:1, label:'l_title', hint:'l_title_h'})+'</div>';
+  h += fld('company_name', inp('company_name','text',0,'autocomplete="organization"'), {label:'l_org', hint:'l_org_h'});
+  h += grp('addr', 'addr', '', {req:1});
+  h += fld('street', inp('street','text',1,'autocomplete="street-address"'));
+  h += '<div class="row3">'+fld('city', inp('city','text',1))+fld('state', inp('state','text',0))+fld('zip', inp('zip','text',0))+'</div>';
+  h += fld('country', inp('country','text',1));
+  h += '<div class="row">'+fld('email', inp('email','email',1,'autocomplete="email"'), {req:1})+fld('phone', inp('phone','tel',1,'autocomplete="tel"'), {req:1})+'</div>';
+  h += '</div>';
+  h += '<div class="card"><h2><span class="num">2</span>'+t('lsec2')+'</h2><p class="sub">'+t('lsec2s',{n:qs.length})+'</p>';
+  qs.forEach(function(q, i){
+    h += '<div class="field" id="f_'+q.id+'"><label for="'+q.id+'">'+(i+1)+'. '+esc(q.q)+' <span class="req">*</span></label><span class="hint">'+t('lq_h')+'</span>'+
+         '<textarea id="'+q.id+'" name="'+q.id+'" data-req="1"></textarea></div>';
+  });
+  h += '</div>';
+  h += '<div class="card"><h2><span class="num">3</span>'+t('sec3')+'</h2>';
+  h += '<div class="field opts" style="margin-top:14px"><label class="opt" id="f_ack_l"><input type="checkbox" name="ack_l" id="ack_l"><span>'+t('ack_l')+'</span></label></div>';
+  h += fld('comments', '<textarea id="comments" name="comments" style="min-height:80px"></textarea>');
+  h += '<div id="err"></div><div class="field"><button type="submit" class="btn" id="sendBtn">'+t('send')+'</button></div></div></form>';
+  $('#app').innerHTML = h;
+  load();
+  var f = $('#form');
+  f.addEventListener('input', onChange); f.addEventListener('change', onChange);
+  f.addEventListener('submit', function(e){ e.preventDefault(); submit(); });
+  onChange(true);
+}
+
+function renderForm(){
+  if (D.kind === 'letter') return renderLetterForm();
+  var h = intro();
+  h += '<form id="form" novalidate>';
+  /* 1 — vous */
+  h += '<div class="card"><h2><span class="num">1</span>'+t('sec1')+'</h2><p class="sub">'+t('sec1s')+'</p>';
+  h += '<div class="row">'+fld('signer_name', inp('signer_name','text',1,'autocomplete="name"'), {req:1})+fld('signer_title', inp('signer_title','text',1), {req:1, hint:'signer_title_h'})+'</div>';
+  h += grp('sign_as', 'sign_as', radios('sign_as', [['individual','sa_me'],['company','sa_co']], 1), {req:1});
+  h += fld('company_name', inp('company_name','text',0,'autocomplete="organization"'), {hint:'company_name_h', req:1, cls:'hide'});
+  h += '<div class="field hide" id="f_letterhead"><label class="lbl" for="lhFile">'+t('lh')+'</label><span class="hint">'+t('lh_h')+'</span>'+
+    (D.answers && D.answers.letterhead_file ? '<p class="ok" style="margin:6px 0">'+t('lh_keep')+'</p>' : '')+
+    '<input type="file" id="lhFile" accept="image/png,image/jpeg,application/pdf,.doc,.docx">'+
+    '<label class="opt" style="margin-top:8px"><input type="checkbox" id="lhOk"'+(D.answers && D.answers.letterhead_ok ? ' checked' : '')+'><span>'+t('lh_ok')+'</span></label></div>';
+  h += grp('addr', 'addr', '', {req:1});
+  h += fld('street', inp('street','text',1,'autocomplete="street-address"'), {});
+  h += '<div class="row3">'+fld('city', inp('city','text',1,'autocomplete="address-level2"'))+fld('state', inp('state','text',0,'autocomplete="address-level1"'))+fld('zip', inp('zip','text',0,'autocomplete="postal-code"'))+'</div>';
+  h += fld('country', inp('country','text',1,'autocomplete="country-name"'));
+  h += '<div class="row">'+fld('email', inp('email','email',1,'autocomplete="email"'), {req:1})+fld('phone', inp('phone','tel',1,'autocomplete="tel"'), {req:1})+'</div>';
+  h += fld('activity', '<textarea id="activity" name="activity" data-req="1"></textarea>', {req:1, hint:'activity_h'});
+  h += '</div>';
+  /* 2 — projet */
+  h += '<div class="card"><h2><span class="num">2</span>'+t('sec2')+'</h2><p class="sub">'+t('sec2s')+'</p>';
+  h += grp('frequency', 'frequency', radios('frequency', [['one','f_one'],['recurring','f_recurring'],['monthly','f_monthly'],['other','f_other']], 1), {req:1});
+  h += fld('frequency_other', inp('frequency_other'), {cls:'hide'});
+  h += fld('projects', '<textarea id="projects" name="projects" data-req="1" style="min-height:140px"></textarea>', {req:1, hint:'projects_h'});
+  h += fld('role', inp('role','text',1), {req:1, hint:'role_h'});
+  h += grp('where', 'where', '<div class="row">'+fld('loc_city', inp('loc_city','text',1))+fld('loc_state', inp('loc_state','text',1))+'</div>', {req:1});
+  h += grp('dates', 'dates', '<div class="row">'+fld('start', inp('start','date',1))+fld('end', inp('end','date',1))+'</div>', {req:1, hint:'dates_h'});
+  h += grp('comp', 'comp', '<div class="row3">'+
+        fld('comp_amount', inp('comp_amount','text',1,'inputmode="decimal" placeholder="5000"'))+
+        fld('comp_currency', '<select id="comp_currency" name="comp_currency"><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option></select>')+
+        fld('comp_unit', '<select id="comp_unit" name="comp_unit"><option value="project">'+t('u_project')+'</option><option value="day">'+t('u_day')+'</option><option value="month">'+t('u_month')+'</option><option value="total">'+t('u_total')+'</option><option value="other">'+t('u_other')+'</option></select>')+
+        '</div>', {req:1, hint:'comp_h'});
+  h += fld('comp_unit_other', inp('comp_unit_other'), {cls:'hide'});
+  h += fld('comp_notes', '<textarea id="comp_notes" name="comp_notes" style="min-height:80px"></textarea>', {hint:'comp_notes_h'});
+  h += '</div>';
+  /* 3 — vérifs */
+  h += '<div class="card"><h2><span class="num">3</span>'+t('sec3')+'</h2>';
+  h += '<div class="field opts" style="margin-top:14px">'+
+       '<label class="opt" id="f_ack_o1"><input type="checkbox" name="ack_o1" id="ack_o1"><span>'+t('ack_o1')+'</span></label>'+
+       '<label class="opt" id="f_ack_agent"><input type="checkbox" name="ack_agent" id="ack_agent"><span>'+t('ack_agent')+'</span></label></div>';
+  h += fld('comments', '<textarea id="comments" name="comments" style="min-height:80px"></textarea>');
+  h += '<div id="err"></div><div class="field"><button type="submit" class="btn" id="sendBtn">'+t('send')+'</button></div>';
+  h += '</div></form>';
+  $('#app').innerHTML = h;
+
+  load();
+  var f = $('#form');
+  f.addEventListener('input', onChange);
+  f.addEventListener('change', onChange);
+  f.addEventListener('submit', function(e){ e.preventDefault(); submit(); });
+  onChange(true);
+}
+
+/* ---------- state ---------- */
+function collect(){
+  var f = $('#form'), a = { lang: L };
+  $$('input,select,textarea', f).forEach(function(el){
+    if (!el.name) return;
+    if (el.type === 'radio') { if (el.checked) a[el.name] = el.value; else if (!(el.name in a)) a[el.name] = ''; }
+    else if (el.type === 'checkbox') {
+      if (el.name === 'roles') { a.roles = a.roles || []; if (el.checked) a.roles.push(el.value); }
+      else a[el.name] = el.checked;
+    } else a[el.name] = el.value;
+  });
+  return a;
+}
+function fill(a){
+  if (!a) return;
+  var f = $('#form');
+  Object.keys(a).forEach(function(k){
+    var v = a[k];
+    $$('[name="'+k+'"]', f).forEach(function(el){
+      if (el.type === 'radio') el.checked = (el.value === v);
+      else if (el.type === 'checkbox') el.checked = (k === 'roles') ? (v||[]).indexOf(el.value) >= 0 : !!v;
+      else el.value = v == null ? '' : v;
+    });
+  });
+}
+function load(){
+  var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
+  var base = saved || D.answers;
+  if (!base && D.kind === 'letter') base = { signer_name: D.name, company_name: D.company, country: '' };
+  if (!base) {
+    base = { signer_name: D.name, company_name: D.company, country: 'United States',
+             loc_city: 'Los Angeles', loc_state: 'CA', start: D.defaults.start, end: D.defaults.end, comp_currency: 'USD', comp_unit: 'project' };
+  }
+  fill(base);
+}
+var saveTimer;
+function onChange(silent){
+  var a = collect();
+  toggle('f_company_name', a.sign_as === 'company');
+  toggle('f_letterhead', a.sign_as === 'company' && D.kind !== 'letter');
+  toggle('f_frequency_other', a.frequency === 'other');
+  toggle('f_comp_unit_other', a.comp_unit === 'other');
+  var pl = $('#f_projects label'), ph = $('#f_projects .hint'), one = a.frequency === 'one';
+  if (pl) pl.innerHTML = t(one ? 'projects1' : 'projects') + ' <span class="req">*</span>';
+  if (ph) ph.innerHTML = t(one ? 'projects1_h' : 'projects_h');
+  // progress
+  var req = required(a), done = req.filter(function(r){ return r.ok; }).length;
+  var p = $('#prog'); if (p) p.style.width = Math.round(100 * done / req.length) + '%';
+  if (silent === true) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){ try { localStorage.setItem(KEY, JSON.stringify(a)); flash(t('savedT')); } catch(e){} }, 600);
+}
+function toggle(id, on){ var el = document.getElementById(id); if (el) el.classList.toggle('hide', !on); }
+function required(a){
+  if (D.kind === 'letter') {
+    var rl = [['signer_name', !!a.signer_name], ['signer_title', !!a.signer_title], ['street', !!a.street], ['city', !!a.city], ['country', !!a.country],
+      ['email', /.+@.+\..+/.test(a.email||'')], ['phone', !!a.phone]];
+    (D.questions||[]).forEach(function(q){ rl.push([q.id, !!String(a[q.id]||'').trim()]); });
+    rl.push(['ack_l', !!a.ack_l]);
+    return rl.map(function(x){ return { k: x[0], ok: x[1] }; });
+  }
+  var r = [
+    ['signer_name', !!a.signer_name], ['signer_title', !!a.signer_title], ['sign_as', !!a.sign_as],
+    ['street', !!a.street], ['city', !!a.city], ['country', !!a.country], ['email', /.+@.+\..+/.test(a.email||'')], ['phone', !!a.phone],
+    ['activity', !!a.activity], ['role', !!a.role], ['projects', !!a.projects],
+    ['loc_city', !!a.loc_city], ['start', !!a.start], ['end', !!a.end], ['frequency', !!a.frequency],
+    ['comp_amount', !!a.comp_amount || (a.comp_unit === 'other' && !!a.comp_unit_other) || !!a.comp_notes],
+    ['ack_o1', !!a.ack_o1], ['ack_agent', !!a.ack_agent]
+  ];
+  if (a.sign_as === 'company') r.push(['company_name', !!a.company_name]);
+  return r.map(function(x){ return { k: x[0], ok: x[1] }; });
+}
+var NAMES = { addr:'addr' };
+function submit(){
+  var a = collect();
+  var miss = required(a).filter(function(r){ return !r.ok; });
+  $$('.field').forEach(function(el){ el.style.outline = ''; });
+  if (miss.length) {
+    var labels = miss.map(function(m){ var k = m.k; var qi = (D.questions||[]).map(function(q){return q.id;}).indexOf(k); if (qi >= 0) return (L==='FR'?'question ':'question ')+(qi+1); if (k==='comp_amount') k='comp'; if (k==='ack_l') k='sec3'; if (k==='ack_o1'||k==='ack_agent') k='sec3'; return t(k).replace(/<[^>]+>/g,''); });
+    labels = labels.filter(function(x,i){ return labels.indexOf(x) === i; });
+    $('#err').innerHTML = '<div class="err">'+esc(t('missing',{list: labels.join(', ')}))+'</div>';
+    var el = document.getElementById('f_'+miss[0].k) || document.getElementById(miss[0].k);
+    if (el) { el.scrollIntoView({behavior:'smooth', block:'center'}); el.style.outline = '2px solid #B4432B'; el.style.outlineOffset = '4px'; el.style.borderRadius = '8px'; }
+    return;
+  }
+  var lhF = $('#lhFile') && $('#lhFile').files[0], lhOk = $('#lhOk') && $('#lhOk').checked;
+  if (a.sign_as === 'company' && lhF && !lhOk) { $('#err').innerHTML = '<div class="err">'+esc(t('lh_need_ok'))+'</div>'; return; }
+  if (D.answers && D.answers.letterhead_file && !lhF) { a.letterhead_file = D.answers.letterhead_file; }
+  if (a.letterhead_file || lhF) a.letterhead_ok = !!lhOk;
+  if (a.sign_as !== 'company') { delete a.letterhead_file; delete a.letterhead_ok; }
+  var b = $('#sendBtn'); b.disabled = true; b.innerHTML = '<span class="spin"></span>'+t('sending');
+  $('#err').innerHTML = '';
+  if (a.sign_as === 'company' && lhF) {
+    b.innerHTML = '<span class="spin"></span>'+t('lh_up');
+    return prep(lhF).then(function(p){
+      google.script.run.withSuccessHandler(function(r){ a.letterhead_file = r.id; $('#lhFile').value = ''; D.answers = Object.assign({}, D.answers || {}, {letterhead_file: r.id, letterhead_ok: true}); sendAnswers(a, b); })
+        .withFailureHandler(function(){ b.disabled = false; b.textContent = t('send'); $('#err').innerHTML = '<div class="err">'+t('fail')+'</div>'; })
+        .uploadLetterhead(D.token, p);
+    });
+  }
+  sendAnswers(a, b);
+}
+function sendAnswers(a, b){
+  google.script.run
+    .withSuccessHandler(function(){
+      try { localStorage.removeItem(KEY); } catch(e){}
+      D.answers = a;
+      window.scrollTo(0,0);
+      $('#app').innerHTML = '<div class="card"><h1>'+esc(t('thanks',{first:first()}))+'</h1><p>'+t(D.kind==='letter'?'lthanks2':'thanks2')+'</p>'+
+        '<p style="margin-top:18px"><button class="btn ghost" id="editBtn">'+t('edit')+'</button></p></div>';
+      $('#editBtn').onclick = function(){ window.__showForm = true; renderForm(); fill(D.answers); onChange(true); };
+    })
+    .withFailureHandler(function(){
+      b.disabled = false; b.textContent = t('send');
+      $('#err').innerHTML = '<div class="err">'+t('fail')+'</div>';
+    })
+    .submitAnswers(D.token, a, !!D.team);
+}
+
+/* ---------- page du bénéficiaire ---------- */
+var BKEY = 'liaison-benef-' + (D.token || 'x');
+function benefList(){ return D.contacts || []; }
+function emailOk(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s||'').trim()); }
+function renderBenef(){
+  try { var saved = JSON.parse(localStorage.getItem(BKEY) || 'null'); if (saved) D.contacts = saved; } catch(e){}
+  var list = benefList();
+  function rowsOf(kind){
+    return list.map(function(p, i){ return [p, i]; }).filter(function(x){ return x[0].kind === kind; }).map(function(x){
+      var p = x[0], i = x[1], st = p.st || 'todo';
+      var col = st === 'signed' ? 'var(--sage)' : st === 'todo' ? 'var(--muted)' : 'var(--ink-2)';
+      return '<div class="opt" style="display:block;cursor:default;background:#FBFAF7;margin-top:10px">'+
+        '<div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap"><span><b>'+esc(p.name)+'</b>'+(p.isNew?' <small style="display:inline;color:var(--ochre)">· '+t('bNew')+'</small>':'')+'<small>'+esc(p.org||'')+'</small></span>'+
+        '<span style="font-size:13px;color:'+col+'">'+t('bs_'+st)+'</span></div>'+
+        '<div class="row" style="margin-top:8px">'+
+          '<div><label class="hint" style="margin:0 0 4px" for="be'+i+'">'+t('bEmail')+' <span class="req">*</span></label><input type="email" id="be'+i+'" data-i="'+i+'" data-f="email" value="'+esc(p.email||'')+'" autocomplete="off" placeholder="nom@exemple.com"><div class="bmsg" id="bm'+i+'" style="font-size:13px;color:var(--red);margin-top:3px"></div></div>'+
+          '<div><label class="hint" style="margin:0 0 4px" for="bp'+i+'">'+t('bPhoneL')+'</label><input type="tel" id="bp'+i+'" data-i="'+i+'" data-f="phone" value="'+esc(p.phone||'')+'" placeholder="+33 6 …"></div>'+
+        '</div></div>';
+    }).join('');
+  }
+  var h = '<div class="card intro"><h1>'+t('bTitle')+'</h1><p class="sub">'+t('bHello',{first:esc(first())})+'</p>'+
+    '<p>'+t('bI1')+'</p><p class="err" style="background:var(--ochre-bg);color:var(--ochre)">'+t('bMail')+'</p><p class="note">'+t('bPhone')+'</p>'+
+    '<div class="progress"><i id="prog"></i></div><p class="note" id="bprog" style="margin-top:6px"></p></div>';
+  h += '<div class="card"><h2><span class="num">1</span>'+t('bMemos')+'</h2><p class="sub" style="margin-bottom:4px">'+t('bMemosS')+'</p>'+rowsOf('memo')+'</div>';
+  h += '<div class="card"><h2><span class="num">2</span>'+t('bLetters')+'</h2><p class="sub" style="margin-bottom:4px">'+t('bLettersS')+'</p>'+rowsOf('letter')+'</div>';
+  h += '<div class="card"><button class="btn ghost" id="bAddBtn">'+t('bAdd')+'</button>'+
+    '<div id="bAddBox" class="hide"><h2 style="margin-top:4px">'+t('bAddT')+'</h2>'+
+      '<div class="row">'+fld('nb_name', inp('nb_name'), {label:'bName', req:1})+fld('nb_org', inp('nb_org'), {label:'bOrg'})+'</div>'+
+      grp('nb_type','bType', radios('nb_type', [['memo','bTypeM'],['letter','bTypeL']], 1))+
+      '<div class="row">'+fld('nb_email', inp('nb_email','email'), {label:'bEmail', req:1})+fld('nb_phone', inp('nb_phone','tel'), {label:'bPhoneL', hint:'bPhoneH'})+'</div>'+
+      fld('nb_how', '<textarea id="nb_how" style="min-height:70px"></textarea>', {label:'bHow'})+
+      '<div class="row" style="margin-top:14px"><button class="btn" id="bAddOk">'+t('bAddOk')+'</button><button class="btn ghost" id="bAddNo">'+t('bCancel')+'</button></div></div></div>';
+  h += '<div id="err"></div><div class="field"><button class="btn" id="bSave">'+t('bSave')+'</button></div>';
+  h += piecesBlock();
+  $('#app').innerHTML = h;
+  bindPieces();
+  function prog(){
+    var n = list.filter(function(p){ return emailOk(p.email); }).length;
+    $('#prog').style.width = (list.length ? Math.round(100*n/list.length) : 0) + '%';
+    $('#bprog').textContent = t('bProg',{n:n,t:list.length});
+    list.forEach(function(p,i){ var m = document.getElementById('bm'+i); if (!m) return;
+      m.textContent = !String(p.email||'').trim() ? t('bNeed') : emailOk(p.email) ? '' : t('bBad'); });
+  }
+  $$('#app input[data-i]').forEach(function(el){
+    el.addEventListener('input', function(){ list[+el.getAttribute('data-i')][el.getAttribute('data-f')] = el.value; prog();
+      try { localStorage.setItem(BKEY, JSON.stringify(list)); flash(t('savedT')); } catch(e){} });
+  });
+  $('#bAddBtn').onclick = function(){ $('#bAddBox').classList.remove('hide'); this.classList.add('hide'); };
+  $('#bAddNo').onclick = function(e){ e.preventDefault(); $('#bAddBox').classList.add('hide'); $('#bAddBtn').classList.remove('hide'); };
+  $('#bAddOk').onclick = function(e){
+    e.preventDefault();
+    var nm = $('#nb_name').value.trim(), em = $('#nb_email').value.trim(), ty = ($('input[name=nb_type]:checked')||{}).value;
+    if (!nm || !ty || !emailOk(em)) { $('#err').innerHTML = '<div class="err">'+t('missing',{list:[!nm?t('bName'):'',!ty?t('bType'):'',!emailOk(em)?t('bEmail'):''].filter(Boolean).join(', ')})+'</div>'; return; }
+    list.push({ name: nm, org: $('#nb_org').value.trim(), kind: ty, email: em, phone: $('#nb_phone').value.trim(), how: $('#nb_how').value.trim(), st: 'todo', isNew: true });
+    try { localStorage.setItem(BKEY, JSON.stringify(list)); } catch(e){}
+    $('#err').innerHTML = ''; renderBenef();
+  };
+  $('#bSave').onclick = function(){
+    var b = this, miss = list.filter(function(p){ return !emailOk(p.email); }).length;
+    b.disabled = true; b.innerHTML = '<span class="spin"></span>'+t('sending');
+    google.script.run.withSuccessHandler(function(){
+        try { localStorage.removeItem(BKEY); } catch(e){}
+        b.disabled = false; b.textContent = t('bSave');
+        $('#err').innerHTML = '<div class="'+(miss?'err':'ok')+'" style="margin-top:0">'+(miss?t('bSavedMiss',{n:miss}):t('bSaved'))+'</div>';
+      })
+      .withFailureHandler(function(){ b.disabled = false; b.textContent = t('bSave'); $('#err').innerHTML = '<div class="err">'+t('fail')+'</div>'; })
+      .saveContacts(D.token, list.map(function(p){ return { id: p.id || '', name: p.name, org: p.org || '', kind: p.kind, email: (p.email||'').trim(), phone: (p.phone||'').trim(), how: p.how || '' }; }));
+  };
+  prog();
+}
+
+/* ---------- affichage du PDF (servi par l'outil, jamais partagé sur Drive) ---------- */
+function b64ToBytes(b64){ var bin = atob(b64), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
+function getDocx(a){
+  var old = a.textContent; a.textContent = '…';
+  google.script.run.withSuccessHandler(function(b64){
+    a.textContent = old;
+    var u = URL.createObjectURL(new Blob([b64ToBytes(b64)], {type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    var x = document.createElement('a'); x.href = u; x.download = 'deal-memo.docx'; document.body.appendChild(x); x.click(); x.remove();
+  }).withFailureHandler(function(){ a.textContent = old; }).docxBase64(D.token);
+}
+function loadPdf(boxId, pieceKey, dlId){
+  var box = document.getElementById(boxId); if (!box) return;
+  google.script.run.withSuccessHandler(function(b64){
+    var bytes = b64ToBytes(b64);
+    try {
+      var url = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
+      var dl = document.getElementById(dlId || 'pdfdl');
+      if (dl) dl.innerHTML = '<a href="'+url+'" download="document.pdf">⬇️ '+t('dl')+'</a>' +
+        (!pieceKey && D.hasDocx ? ' · <a href="#" class="docxDl">⬇️ '+t('dlWord')+'</a> <span class="note">('+t('dlWord_h')+')</span>' : '') + ' · '+t('pdfMail');
+      if (dl) Array.prototype.forEach.call(dl.querySelectorAll('.docxDl'), function(a){ a.onclick = function(e){ e.preventDefault(); getDocx(a); }; });
+    } catch(e){}
+    if (!window.pdfjsLib) { box.innerHTML = '<p class="note">'+t('pdfMail')+'</p>'; return; }
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    pdfjsLib.getDocument({data: bytes}).promise.then(function(pdf){
+      box.innerHTML = '';
+      var chain = Promise.resolve();
+      for (var n = 1; n <= pdf.numPages; n++) (function(n){
+        chain = chain.then(function(){ return pdf.getPage(n).then(function(page){
+          var vp = page.getViewport({scale: 1.6}), c = document.createElement('canvas');
+          c.width = vp.width; c.height = vp.height; box.appendChild(c);
+          return page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
+        }); });
+      })(n);
+    }).catch(function(){ box.innerHTML = '<p class="note">'+t('pdfMail')+'</p>'; });
+  }).withFailureHandler(function(){ box.innerHTML = '<p class="note">'+t('pdfMail')+'</p>'; }).pdfBase64(D.token, pieceKey || '');
+}
+
+/* ---------- pièces à signer (bénéficiaire et agent) ---------- */
+function piecesBlock(){
+  var ps = (D.pieces || []);
+  if (!ps.length) return '';
+  var h = '<div class="card"><h2>'+t('pcTitle')+'</h2><p class="sub">'+t('pcSub')+'</p>';
+  ps.forEach(function(pc){
+    h += '<div class="opt" style="display:block;cursor:default;background:#FBFAF7;margin-top:10px"><div style="display:flex;justify-content:space-between;gap:10px"><b>'+esc(pc.n)+'</b>'+
+      '<span style="font-size:13px;color:'+(pc.st==='signed'?'var(--sage)':'var(--ink-2)')+'">'+(pc.st==='signed'?t('pcDone'):t('pcTodo'))+'</span></div>';
+    if (pc.st !== 'signed') h += (pc.hasFile ? '<div class="field"><button class="btn ghost" data-view="'+pc.k+'">'+t('pcView')+'</button><div class="pdfbox hide" id="pv_'+pc.k+'" style="margin-top:8px"></div><p class="note" id="pd_'+pc.k+'"></p></div>' : '')+
+      '<div class="field"><label class="drop" for="pf_'+pc.k+'"><b>'+t('drop')+'</b><br><span class="note">'+t('drop_h')+'</span></label><input type="file" id="pf_'+pc.k+'" data-up="'+pc.k+'" accept="image/*,application/pdf" multiple style="display:none"><div id="pm_'+pc.k+'" class="note"></div></div>';
+    h += '</div>';
+  });
+  return h + '<p class="note" style="margin-top:10px">'+t('scanTip')+'</p></div>';
+}
+function bindPieces(){
+  $$('[data-view]').forEach(function(b){ b.onclick = function(){ var k = b.getAttribute('data-view'), box = document.getElementById('pv_'+k); box.classList.remove('hide'); box.innerHTML = '<p class="note">'+t('pdfLoading')+'</p>'; loadPdf('pv_'+k, k, 'pd_'+k); b.classList.add('hide'); }; });
+  $$('[data-up]').forEach(function(inp){ inp.onchange = function(){
+    var k = inp.getAttribute('data-up'), fl = Array.prototype.slice.call(inp.files), msg = document.getElementById('pm_'+k), i = 0;
+    (function next(){
+      if (i >= fl.length) { msg.innerHTML = '<span class="ok" style="display:inline-block;margin-top:6px">'+t('pcSent')+'</span>'; return; }
+      msg.innerHTML = '<span class="spin" style="border-color:#0E0E0E;border-right-color:transparent"></span>'+t('uploading',{i:i+1,n:fl.length});
+      prep(fl[i]).then(function(p){ google.script.run.withSuccessHandler(function(){ i++; next(); })
+        .withFailureHandler(function(){ msg.innerHTML = '<span class="err">'+t('fail')+'</span>'; }).uploadPieceSigned(D.token, k, p); });
+    })();
+  }; });
+}
+function renderAgent(){
+  var h = '<div class="card intro"><h1>'+t('agTitle')+'</h1><p>'+t('agIntro')+'</p></div>';
+  h += (D.pieces && D.pieces.length) ? piecesBlock() : '<div class="card"><p>'+t('agNone')+'</p></div>';
+  $('#app').innerHTML = h; bindPieces();
+}
+
+/* ---------- review ---------- */
+function renderReview(){
+  var h = '<div class="card"><h1>'+t('rvTitle')+'</h1><p class="sub">'+t('rvVer',{v:D.version||1})+'</p><p>'+t('rvIntro',{first:esc(first())})+'</p>';
+  if (D.changesPending) h += '<p class="ok">'+t('rvPending')+'</p>';
+  if (D.changes && D.changes.length) h += '<div class="field"><span class="lbl">'+t('rvSince',{p:(D.version||2)-1})+'</span><div style="border:1.5px solid var(--ink);border-radius:8px;overflow:hidden">'+
+    D.changes.map(function(c,i){ return '<div style="display:grid;grid-template-columns:120px 1fr;gap:10px;padding:9px 12px;'+(i?'border-top:1px solid var(--soft-2);':'')+'font-size:15px"><span style="color:var(--muted)">'+esc(c[0][L]||c[0].FR)+'</span><span><s style="color:var(--muted)">'+esc(c[1])+'</s> → <b>'+esc(c[2])+'</b></span></div>'; }).join('')+'</div></div>';
+  if (D.note) h += '<div class="field"><span class="lbl">'+t('rvNote')+'</span><div style="background:var(--soft);border-radius:8px;padding:10px 12px;white-space:pre-line">'+esc(D.note)+'</div></div>';
+  if (D.hasPdf) h += '<div class="field"><div class="pdfbox" id="pdfbox"><p class="note" style="text-align:center">'+t('pdfLoading')+'</p></div><p class="note" id="pdfdl"></p></div>';
+  h += '<h2 style="margin-top:22px">'+t('rvQ')+'</h2>';
+  h += '<div class="field"><button class="btn" id="okBtn">'+t('rvOk')+'</button></div>';
+  h += '<div class="field"><button class="btn ghost" id="chBtn">'+t('rvChange')+'</button></div>';
+  var opts = Object.keys(D.fields||{}).map(function(k){ return '<option value="'+k+'">'+esc(D.fields[k].label[L]||D.fields[k].label.FR)+'</option>'; }).join('') + '<option value="other">'+t('rvOther')+'</option>';
+  h += '<div id="chBox" class="hide"><div class="field"><label for="chF">'+t('rvWhich')+'</label><select id="chF">'+opts+'</select></div>'+
+       '<div class="field" id="chNowBox"><span class="hint" style="margin:0">'+t('rvNow')+'</span><div id="chNow" style="background:var(--soft);border-radius:8px;padding:9px 12px"></div></div>'+
+       '<div class="field"><label for="chV">'+t('rvNew')+'</label><div id="chVBox"></div></div>'+
+       '<div class="field"><label for="chW">'+t('rvWhy')+'</label><textarea id="chW" style="min-height:70px"></textarea></div>'+
+       '<div class="field"><button class="btn ghost" id="chAdd">+ '+t('rvAdd')+'</button></div>'+
+       '<div id="chList"></div>'+
+       '<div class="field"><button class="btn" id="chSend">'+t('rvSendAll')+'</button></div></div><div id="err"></div></div>';
+  $('#app').innerHTML = h;
+  var reqs = [];
+  function fieldInput(){
+    var k = $('#chF').value, fd = (D.fields||{})[k];
+    $('#chNowBox').classList.toggle('hide', !fd);
+    if (fd) $('#chNow').textContent = fd.show || fd.value;
+    $('#chVBox').innerHTML = fd && fd.type === 'date' ? '<input type="date" id="chV" value="'+esc(fd.value)+'">' : (fd && fd.type === 'area') || !fd ? '<textarea id="chV" style="min-height:80px"></textarea>' : '<input type="text" id="chV" value="">';
+  }
+  function drawReqs(){
+    $('#chList').innerHTML = reqs.length ? '<span class="lbl" style="display:block;font-weight:500;margin:16px 0 6px">'+t('rvList')+'</span>'+reqs.map(function(r,i){
+      return '<div class="opt" style="cursor:default;justify-content:space-between"><span><b>'+esc(r.label)+'</b> : '+(r.old?'<s style="color:var(--muted)">'+esc(r.old)+'</s> → ':'')+esc(r.show)+(r.why?'<small>'+esc(r.why)+'</small>':'')+'</span><a href="#" data-rm="'+i+'" class="note">'+t('rvRemove')+'</a></div>'; }).join('') : '';
+    $$('[data-rm]').forEach(function(a){ a.onclick = function(e){ e.preventDefault(); reqs.splice(+a.getAttribute('data-rm'),1); drawReqs(); }; });
+  }
+  loadPdf('pdfbox');
+  $('#chBtn').onclick = function(){ $('#chBox').classList.remove('hide'); this.classList.add('hide'); fieldInput(); };
+  $('#chF').onchange = fieldInput;
+  $('#chAdd').onclick = function(){
+    var k = $('#chF').value, fd = (D.fields||{})[k], v = $('#chV').value.trim();
+    if (!v || (fd && v === fd.value)) { $('#err').innerHTML = '<div class="err">'+t('rvNeedVal')+'</div>'; return; }
+    $('#err').innerHTML = '';
+    var show = fd && fd.type === 'date' ? v.replace(/^(\d{4})-(\d{2})-(\d{2})$/, L==='FR' ? '$3/$2/$1' : '$2/$3/$1') : v;
+    reqs.push({ field: k, label: fd ? (fd.label[L]||fd.label.FR) : t('rvOther'), old: fd ? (fd.show||fd.value) : '', val: v, show: show, why: $('#chW').value.trim() });
+    $('#chW').value = ''; fieldInput(); drawReqs();
+  };
+  $('#chSend').onclick = function(){
+    if (!reqs.length) { $('#err').innerHTML = '<div class="err">'+t('rvNeedOne')+'</div>'; return; }
+    var b = this; b.disabled = true; b.innerHTML = '<span class="spin"></span>'+t('sending');
+    google.script.run.withSuccessHandler(function(){ D.changesPending = true; window.scrollTo(0,0);
+        $('#app').innerHTML = '<div class="card"><h1>✏️</h1><p class="ok">'+t('rvSent')+'</p></div>'; })
+      .withFailureHandler(function(){ b.disabled = false; b.textContent = t('rvSendAll'); $('#err').innerHTML = '<div class="err">'+t('fail')+'</div>'; })
+      .requestChanges(D.token, reqs);
+  };
+  $('#okBtn').onclick = function(){
+    var b = this; b.disabled = true; $('#chBtn').disabled = true; b.innerHTML = '<span class="spin"></span>'+t('sending'); $('#err').innerHTML = '';
+    google.script.run
+      .withSuccessHandler(function(){ D.mode = 'sign'; D.changesPending = false; window.scrollTo(0,0); render(); })
+      .withFailureHandler(function(){ b.disabled = false; $('#chBtn').disabled = false; b.textContent = t('rvOk'); $('#err').innerHTML = '<div class="err">'+t('fail')+'</div>'; })
+      .approveVersion(D.token);
+  };
+}
+
+/* ---------- signature upload ---------- */
+var files = [];
+function renderSign(){
+  var h = '<div class="card"><h1>'+t('signTitle')+'</h1><p class="sub">'+t('signIntro',{first:esc(first())})+'</p>';
+  if (D.signedAlready) h += '<p class="ok">'+t('already')+'</p>';
+  if (D.hasPdf) h += '<div class="field"><div class="pdfbox" id="pdfbox"><p class="note" style="text-align:center">'+t('pdfLoading')+'</p></div><p class="note" id="pdfdl"></p></div>';
+  var A = D.answers || {}, co = D.kind === 'letter' ? A.company_name : (A.sign_as === 'company' ? A.company_name : '');
+  var s1k = (D.kind === 'letter' ? 'lsg1' : 'sg1') + (co ? '_co' : '');
+  if (D.kind !== 'letter' && A.letterhead_in) s1k = 'sg1_lh';
+  h += '<ol class="steps">'+[s1k,'sg2','sg3'].map(function(k,i){ return '<li><b>'+(i+1)+'</b><span>'+t(k,{co:esc(co||'')})+'</span></li>'; }).join('')+'</ol>';
+  h += '<div class="tips"><div>'+t('tip1')+'</div><div>'+t('tip2')+'</div><div>'+t('tip3')+'</div><div>'+t('tip4')+'</div></div>';
+  h += '<p class="note">'+t('scanTip')+'</p>';
+  if (!MOBILE) h += '<div class="field" style="display:flex;gap:16px;align-items:center;background:var(--soft);border-radius:10px;padding:14px"><div id="qr" style="flex:none;background:#fff;padding:6px;border-radius:6px"></div><div><b>'+t('camDesk_t')+'</b><p class="note" style="margin:6px 0 0">'+t('camDesk')+'</p></div></div>';
+  h += '<label class="drop" for="fileIn"><b>'+(MOBILE ? t('drop') : '📄 '+t('dropDesk'))+'</b><br><span class="note">'+t('drop_h')+(MOBILE ? ' '+t('camPhone') : '')+'</span></label>';
+  h += '<input type="file" id="fileIn" accept="image/*,application/pdf" multiple style="display:none">';
+  h += '<div class="thumbs" id="thumbs"></div><div id="err"></div>';
+  h += '<div class="field"><button class="btn" id="upBtn">'+t('upload')+'</button></div></div>';
+  $('#app').innerHTML = h;
+  loadPdf('pdfbox');
+  if (!MOBILE && window.QRCode && $('#qr')) { try { new QRCode($('#qr'), { text: location.href, width: 132, height: 132 }); } catch(e){} }
+  $('#fileIn').onchange = function(e){ addFiles(e.target.files); e.target.value = ''; };
+  $('#upBtn').onclick = upload;
+  drawThumbs();
+}
+function addFiles(list){
+  Array.prototype.forEach.call(list, function(f){ files.push(f); });
+  drawThumbs();
+}
+function drawThumbs(){
+  var box = $('#thumbs'); if (!box) return;
+  box.innerHTML = '';
+  files.forEach(function(f, i){
+    var d = document.createElement('div');
+    if (/^image\//.test(f.type)) d.style.backgroundImage = 'url(' + URL.createObjectURL(f) + ')'; else d.textContent = 'PDF';
+    d.title = f.name; d.onclick = function(){ files.splice(i,1); drawThumbs(); };
+    box.appendChild(d);
+  });
+}
+/* Réduit les photos très lourdes (max 2800 px) sans perdre la lisibilité. */
+function prep(f){
+  return new Promise(function(res, rej){
+    var r = new FileReader();
+    r.onerror = rej;
+    if (!/^image\/(jpeg|png|webp)/.test(f.type)) {
+      r.onload = function(){ res({ name: f.name, mime: f.type || 'application/octet-stream', b64: String(r.result).split(',')[1] }); };
+      return r.readAsDataURL(f);
+    }
+    r.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var max = 2800, s = Math.min(1, max / Math.max(img.width, img.height));
+        var c = document.createElement('canvas'); c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        res({ name: f.name.replace(/\.\w+$/, '') + '.jpg', mime: 'image/jpeg', b64: c.toDataURL('image/jpeg', 0.9).split(',')[1] });
+      };
+      img.onerror = function(){ res({ name: f.name, mime: f.type, b64: String(r.result).split(',')[1] }); };
+      img.src = r.result;
+    };
+    r.readAsDataURL(f);
+  });
+}
+function upload(){
+  if (!files.length) { $('#err').innerHTML = '<div class="err">'+t('needFile')+'</div>'; return; }
+  var b = $('#upBtn'); b.disabled = true; $('#err').innerHTML = '';
+  var n = files.length, i = 0;
+  (function next(){
+    if (i >= n) {
+      files = [];
+      $('#app').innerHTML = '<div class="card"><h1>✍️</h1><p class="ok">'+t('signedOk')+'</p></div>'; return;
+    }
+    b.innerHTML = '<span class="spin"></span>' + t('uploading',{i:i+1,n:n});
+    prep(files[i]).then(function(p){
+      google.script.run
+        .withSuccessHandler(function(){ i++; next(); })
+        .withFailureHandler(function(){ b.disabled = false; b.textContent = t('upload'); $('#err').innerHTML = '<div class="err">'+t('fail')+'</div>'; })
+        .uploadSigned(D.token, p, i, n);
+    });
+  })();
+}
+
+/* ---------- misc ---------- */
+function flash(msg){ var s = $('#saved'); s.textContent = msg; s.classList.add('on'); clearTimeout(flash.t); flash.t = setTimeout(function(){ s.classList.remove('on'); }, 1200); }
+$$('.lang button').forEach(function(b){
+  b.onclick = function(){
+    var keep = $('#form') ? collect() : null;
+    L = b.getAttribute('data-l'); render();
+    if (keep && $('#form')) { fill(keep); onChange(true); }
+  };
+});
+render();
+</script>
+<script>
+/* sign.liaisonlawfirm.com — la page parle au moteur Apps Script par fetch, sans cookies Google. */
+var API_URL = 'https://script.google.com/macros/s/AKfycbyRvkQ95X14tLpMUXd2IhjngSEHiCIJvNME8VJMGZv3HE1u_JAp96MFxiFGyLMxGix9/exec';
+(function(){
+  function call(fn, args, ok, ko){
+    fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow' })
+      .then(function(r){ return r.json(); })
+      .then(function(res){ if (res && res.ok) { if (ok) ok(res.result); } else if (ko) ko(new Error((res && res.error) || 'Erreur')); })
+      .catch(function(e){ if (ko) ko(e); });
+  }
+  function runner(ok, ko){
+    return new Proxy({}, { get: function(_, k){
+      if (k === 'withSuccessHandler') return function(f){ return runner(f, ko); };
+      if (k === 'withFailureHandler') return function(f){ return runner(ok, f); };
+      return function(){ call(k, Array.prototype.slice.call(arguments), ok, ko); };
+    } });
+  }
+  window.google = { script: { run: runner(null, null) } };
+  var q = new URLSearchParams(location.search);
+  var tok = q.get('t') || decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, ''));
+  if (!/^[A-Za-z0-9_-]{6,64}$/.test(tok)) tok = '';
+  var url = API_URL + '?api=data&t=' + encodeURIComponent(tok) + (q.get('team') === '1' ? '&team=1' : '') + (q.get('form') === '1' ? '&form=1' : '');
+  function start(d){ window.__D = d; var s = document.createElement('script'); s.text = document.getElementById('appcode').textContent; document.body.appendChild(s); }
+  if (!tok) return start({ ok: false });
+  fetch(url, { credentials: 'omit', redirect: 'follow' }).then(function(r){ return r.json(); }).then(start).catch(function(){ start({ ok: false }); });
+})();
+</script>
+
+</body>
+</html>
