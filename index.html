@@ -392,6 +392,19 @@ Object.assign(TF.EN, {
   sg1_self: "<b>Print the deal memo on your letterhead.</b> If you use a Word template, download the Word version below and paste the text without changing it.",
   sg3_none: "Send us the signed version, <b>either</b>: a clear photo of each page taken with your phone, <b>or</b> a scan (PDF) of the signed document."
 });
+Object.assign(TF.FR, {
+  lh_us_h: "Joignez votre papier à en-tête <b>complet, au format Word (.docx)</b> : une page vierge avec votre en-tête et votre pied de page. Vous n'aurez plus qu'à imprimer et signer. Si vous ne l'avez qu'en PDF ou sur papier, choisissez plutôt « Je l'imprimerai moi-même ».",
+  rv_lh: "Envoyez-nous votre papier à en-tête complet au format Word (.docx) : nous le plaçons en haut du deal memo, vous n'aurez plus qu'à l'imprimer. Sinon, vous l'imprimerez vous-même sur votre papier.",
+  lh_word_only: "Merci de joindre un fichier Word (.docx).",
+  addr_lh: "Votre adresse figure déjà sur votre papier à en-tête : inutile de la saisir ici."
+});
+Object.assign(TF.EN, {
+  lh_us_h: "Attach your <b>complete letterhead as a Word file (.docx)</b>: a blank page with your header and footer. You'll just have to print and sign. If you only have it as a PDF or on paper, choose \"I'll print it myself\" instead.",
+  rv_lh: "Send us your complete letterhead as a Word file (.docx): we'll place it at the top of the deal memo, so you just have to print it. Otherwise, you'll print it yourself on your letterhead.",
+  lh_word_only: "Please attach a Word file (.docx).",
+  addr_lh: "Your address is already on your letterhead: no need to enter it here."
+});
+function isWord(f){ return !!f && /\.(docx?|odt)$/i.test(f.name || ''); }
 function roleNote(){ return '<div class="card" style="background:var(--soft);font-size:14px;line-height:1.5">'+t('role_note',{c:esc(D.client.short)})+'</div>'; }
 /* Textes du lot E (10/12/2026) : photo sur téléphone / QR code sur ordinateur, papier à en-tête, Word. */
 Object.assign(T.FR, {
@@ -579,14 +592,15 @@ function renderForm(){
     '<label class="opt"><input type="radio" name="lh_choice" value="us"><span><b>'+t('lh_us')+'</b><br><span class="note">'+t('lh_us_h')+'</span></span></label>'+
     '<div id="lhUs" class="hide" style="margin:6px 0 10px 28px">'+
       (D.answers && D.answers.letterhead_file ? '<p class="ok" style="margin:6px 0">'+t('lh_keep')+'</p>' : '')+
-      '<input type="file" id="lhFile" accept=".docx,.doc,.odt,application/pdf,image/png,image/jpeg">'+
+      '<input type="file" id="lhFile" accept=".docx,.doc,.odt">'+
       '<label class="opt" style="margin-top:8px"><input type="checkbox" id="lhOk"'+(D.answers && D.answers.letterhead_ok ? ' checked' : '')+'><span>'+t('lh_ok')+'</span></label></div>'+
     '<label class="opt"><input type="radio" name="lh_choice" value="self"><span><b>'+t('lh_self')+'</b><br><span class="note">'+t('lh_self_h')+'</span></span></label>'+
     '<label class="opt"><input type="radio" name="lh_choice" value="none"><span>'+t('lh_no')+'</span></label></div>';
-  h += grp('addr', 'addr', '', {req:1});
+  h += '<div id="f_addrblock">'+grp('addr', 'addr', '', {req:1});
   h += fld('street', inp('street','text',1,'autocomplete="street-address"'), {});
   h += '<div class="row3">'+fld('city', inp('city','text',1,'autocomplete="address-level2"'))+fld('state', inp('state','text',0,'autocomplete="address-level1"'))+fld('zip', inp('zip','text',0,'autocomplete="postal-code"'))+'</div>';
-  h += fld('country', inp('country','text',1,'autocomplete="country-name"'));
+  h += fld('country', inp('country','text',1,'autocomplete="country-name"'))+'</div>';
+  h += '<p class="note hide" id="addrLh" style="margin:-4px 0 14px">'+t('addr_lh')+'</p>';
   h += '<div class="row">'+fld('email', inp('email','email',1,'autocomplete="email"'), {req:1})+fld('phone', inp('phone','tel',1,'autocomplete="tel"'), {req:1})+'</div>';
   h += fld('activity', '<textarea id="activity" name="activity" data-req="1"></textarea>', {req:1, hint:'activity_h'});
   h += '</div>';
@@ -699,6 +713,8 @@ function onChange(silent){
   var a = collect();
   toggle('f_company_name', !a.independent);
   toggle('lhUs', a.lh_choice === 'us');
+  var lhAddr = D.kind !== 'letter' && (a.lh_choice === 'us' || a.lh_choice === 'self');
+  toggle('f_addrblock', !lhAddr); toggle('addrLh', lhAddr);
   var multi = a.frequency === 'recurring';
   toggle('f_plist', multi); toggle('f_projects', !multi); toggle('f_onewhere', !multi);
   toggle('f_frequency_other', a.frequency === 'other');
@@ -724,7 +740,7 @@ function required(a){
   }
   var r = [
     ['signer_name', !!a.signer_name], ['signer_title', !!a.signer_title],
-    ['street', !!a.street], ['city', !!a.city], ['country', !!a.country], ['email', /.+@.+\..+/.test(a.email||'')], ['phone', !!a.phone],
+    ['street', !!a.street || (D.kind !== 'letter' && (a.lh_choice === 'us' || a.lh_choice === 'self'))], ['city', !!a.city || (D.kind !== 'letter' && (a.lh_choice === 'us' || a.lh_choice === 'self'))], ['country', !!a.country || (D.kind !== 'letter' && (a.lh_choice === 'us' || a.lh_choice === 'self'))], ['email', /.+@.+\..+/.test(a.email||'')], ['phone', !!a.phone],
     ['activity', !!a.activity], ['role', !!a.role], ['frequency', !!a.frequency],
     ['comp_amount', !!a.comp_amount || (a.comp_unit === 'other' && !!a.comp_unit_other) || !!a.comp_notes],
     ['ack_o1', !!a.ack_o1], ['ack_agent', !!a.ack_agent]
@@ -752,6 +768,7 @@ function submit(){
     return;
   }
   var lhF = a.lh_choice === 'us' && $('#lhFile') && $('#lhFile').files[0], lhOk = $('#lhOk') && $('#lhOk').checked;
+  if (lhF && !isWord(lhF)) { $('#err').innerHTML = '<div class="err">'+esc(t('lh_word_only'))+'</div>'; return; }
   if (lhF && !lhOk) { $('#err').innerHTML = '<div class="err">'+esc(t('lh_need_ok'))+'</div>'; return; }
   if (a.lh_choice === 'us' && D.answers && D.answers.letterhead_file && !lhF) { a.letterhead_file = D.answers.letterhead_file; }
   if (a.lh_choice !== 'us') { delete a.letterhead_file; delete a.letterhead_ok; }
@@ -935,7 +952,7 @@ function renderReview(){
   if (D.note) h += '<div class="field"><span class="lbl">'+t('rvNote')+'</span><div style="background:var(--soft);border-radius:8px;padding:10px 12px;white-space:pre-line">'+esc(D.note)+'</div></div>';
   var RA = D.answers || {};
   if (D.kind !== 'letter' && !RA.letterhead_file && RA.lh_choice !== 'none') h += '<div class="field" id="rvLh" style="background:var(--soft);border-radius:10px;padding:14px"><b>'+t('rv_lh_t')+'</b><p class="note" style="margin:6px 0 10px">'+t('rv_lh')+'</p>'+
-    '<input type="file" id="rvLhFile" accept=".docx,.doc,.odt,application/pdf,image/png,image/jpeg">'+
+    '<input type="file" id="rvLhFile" accept=".docx,.doc,.odt">'+
     '<label class="opt" style="margin-top:8px;background:#fff"><input type="checkbox" id="rvLhOk"><span>'+t('lh_ok')+'</span></label>'+
     '<div style="margin-top:10px"><button class="btn ghost" id="rvLhBtn">'+t('rv_lh_btn')+'</button></div><div id="rvLhMsg"></div></div>';
   if (D.hasPdf) h += '<div class="field"><div class="pdfbox" id="pdfbox"><p class="note" style="text-align:center">'+t('pdfLoading')+'</p></div><p class="note" id="pdfdl"></p></div>';
@@ -969,6 +986,7 @@ function renderReview(){
   if ($('#rvLhBtn')) $('#rvLhBtn').onclick = function(){
     var fl = $('#rvLhFile').files[0], b = this;
     if (!fl || !$('#rvLhOk').checked) { $('#rvLhMsg').innerHTML = '<div class="err">'+t('rv_lh_need')+'</div>'; return; }
+    if (!isWord(fl)) { $('#rvLhMsg').innerHTML = '<div class="err">'+t('lh_word_only')+'</div>'; return; }
     b.disabled = true; b.innerHTML = '<span class="spin"></span>'+t('lh_up'); $('#rvLhMsg').innerHTML = '';
     var fail = function(){ b.disabled = false; b.textContent = t('rv_lh_btn'); $('#rvLhMsg').innerHTML = '<div class="err">'+t('fail')+'</div>'; };
     prep(fl).then(function(pf){
