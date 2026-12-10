@@ -404,6 +404,20 @@ Object.assign(TF.EN, {
   lh_word_only: "Please attach a Word file (.docx).",
   addr_lh: "Your address is already on your letterhead: no need to enter it here."
 });
+Object.assign(TF.FR, {
+  lh_addr: "Mon papier à en-tête comporte l'adresse de la société",
+  bNotes: "Ce que vous prévoyez avec cette personne : type de poste, projets, dates, lieux… (facultatif, pour nous aider à préparer le document)",
+  bNotesL: "Comment vous connaissez cette personne, ce qu'elle peut dire de votre travail… (facultatif)",
+  bs_counter: "À contresigner par vous", bs_final: "Signé des deux côtés",
+  cs_hint: "Téléchargez le document ci-dessus, imprimez-le, signez-le à la main, puis envoyez une photo nette de chaque page ou un scan."
+});
+Object.assign(TF.EN, {
+  lh_addr: "My letterhead includes the company's address",
+  bNotes: "What you plan with this person: type of role, projects, dates, places… (optional, it helps us prepare the document)",
+  bNotesL: "How you know this person, what they can say about your work… (optional)",
+  bs_counter: "For you to countersign", bs_final: "Signed by both sides",
+  cs_hint: "Download the document above, print it, sign it by hand, then send a clear photo of each page or a scan."
+});
 function isWord(f){ return !!f && /\.(docx?|odt)$/i.test(f.name || ''); }
 function roleNote(){ return '<div class="card" style="background:var(--soft);font-size:14px;line-height:1.5">'+t('role_note',{c:esc(D.client.short)})+'</div>'; }
 /* Textes du lot E (10/12/2026) : photo sur téléphone / QR code sur ordinateur, papier à en-tête, Word. */
@@ -595,7 +609,8 @@ function renderForm(){
       '<input type="file" id="lhFile" accept=".docx,.doc,.odt">'+
       '<label class="opt" style="margin-top:8px"><input type="checkbox" id="lhOk"'+(D.answers && D.answers.letterhead_ok ? ' checked' : '')+'><span>'+t('lh_ok')+'</span></label></div>'+
     '<label class="opt"><input type="radio" name="lh_choice" value="self"><span><b>'+t('lh_self')+'</b><br><span class="note">'+t('lh_self_h')+'</span></span></label>'+
-    '<label class="opt"><input type="radio" name="lh_choice" value="none"><span>'+t('lh_no')+'</span></label></div>';
+    '<label class="opt"><input type="radio" name="lh_choice" value="none"><span>'+t('lh_no')+'</span></label>'+
+    '<label class="opt hide" id="f_lhaddr" style="margin-top:8px;background:#fff"><input type="checkbox" name="lh_has_addr" id="lh_has_addr"><span>'+t('lh_addr')+'</span></label></div>';
   h += '<div id="f_addrblock">'+grp('addr', 'addr', '', {req:1});
   h += fld('street', inp('street','text',1,'autocomplete="street-address"'), {});
   h += '<div class="row3">'+fld('city', inp('city','text',1,'autocomplete="address-level2"'))+fld('state', inp('state','text',0,'autocomplete="address-level1"'))+fld('zip', inp('zip','text',0,'autocomplete="postal-code"'))+'</div>';
@@ -704,6 +719,7 @@ function load(){
              comp_currency: 'USD' };
   }
   if (D.kind !== 'letter' && base.sign_as === 'individual' && base.independent === undefined) base.independent = true;
+  if (D.kind !== 'letter' && base.lh_has_addr === undefined) base.lh_has_addr = true;
   if (D.kind !== 'letter' && !base.lh_choice) base.lh_choice = base.letterhead_file ? 'us' : (base.letterhead_none ? 'none' : undefined);
   fill(base);
   if (D.kind !== 'letter') drawProjects(base.projects_list);
@@ -713,7 +729,9 @@ function onChange(silent){
   var a = collect();
   toggle('f_company_name', !a.independent);
   toggle('lhUs', a.lh_choice === 'us');
-  var lhAddr = D.kind !== 'letter' && (a.lh_choice === 'us' || a.lh_choice === 'self');
+  var lhChosen = D.kind !== 'letter' && (a.lh_choice === 'us' || a.lh_choice === 'self');
+  toggle('f_lhaddr', lhChosen);
+  var lhAddr = lhChosen && !!a.lh_has_addr;
   toggle('f_addrblock', !lhAddr); toggle('addrLh', lhAddr);
   var multi = a.frequency === 'recurring';
   toggle('f_plist', multi); toggle('f_projects', !multi); toggle('f_onewhere', !multi);
@@ -740,7 +758,7 @@ function required(a){
   }
   var r = [
     ['signer_name', !!a.signer_name], ['signer_title', !!a.signer_title],
-    ['street', !!a.street || (D.kind !== 'letter' && (a.lh_choice === 'us' || a.lh_choice === 'self'))], ['city', !!a.city || (D.kind !== 'letter' && (a.lh_choice === 'us' || a.lh_choice === 'self'))], ['country', !!a.country || (D.kind !== 'letter' && (a.lh_choice === 'us' || a.lh_choice === 'self'))], ['email', /.+@.+\..+/.test(a.email||'')], ['phone', !!a.phone],
+    ['street', !!a.street || (D.kind !== 'letter' && (a.lh_choice === 'us' || a.lh_choice === 'self') && !!a.lh_has_addr)], ['city', !!a.city || (D.kind !== 'letter' && (a.lh_choice === 'us' || a.lh_choice === 'self') && !!a.lh_has_addr)], ['country', !!a.country || (D.kind !== 'letter' && (a.lh_choice === 'us' || a.lh_choice === 'self') && !!a.lh_has_addr)], ['email', /.+@.+\..+/.test(a.email||'')], ['phone', !!a.phone],
     ['activity', !!a.activity], ['role', !!a.role], ['frequency', !!a.frequency],
     ['comp_amount', !!a.comp_amount || (a.comp_unit === 'other' && !!a.comp_unit_other) || !!a.comp_notes],
     ['ack_o1', !!a.ack_o1], ['ack_agent', !!a.ack_agent]
@@ -813,14 +831,15 @@ function renderBenef(){
   function rowsOf(kind){
     return list.map(function(p, i){ return [p, i]; }).filter(function(x){ return x[0].kind === kind; }).map(function(x){
       var p = x[0], i = x[1], st = p.st || 'todo';
-      var col = st === 'signed' ? 'var(--sage)' : st === 'todo' ? 'var(--muted)' : 'var(--ink-2)';
+      var col = (st === 'signed' || st === 'final') ? 'var(--sage)' : st === 'counter' ? 'var(--ochre)' : st === 'todo' ? 'var(--muted)' : 'var(--ink-2)';
       return '<div class="opt" style="display:block;cursor:default;background:#FBFAF7;margin-top:10px">'+
         '<div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap"><span><b>'+esc(p.name)+'</b>'+(p.isNew?' <small style="display:inline;color:var(--ochre)">· '+t('bNew')+'</small>':'')+'<small>'+esc(p.org||'')+'</small></span>'+
         '<span style="font-size:13px;color:'+col+'">'+t('bs_'+st)+'</span></div>'+
         '<div class="row" style="margin-top:8px">'+
           '<div><label class="hint" style="margin:0 0 4px" for="be'+i+'">'+t('bEmail')+' <span class="req">*</span></label><input type="email" id="be'+i+'" data-i="'+i+'" data-f="email" value="'+esc(p.email||'')+'" autocomplete="off" placeholder="nom@exemple.com"><div class="bmsg" id="bm'+i+'" style="font-size:13px;color:var(--red);margin-top:3px"></div></div>'+
           '<div><label class="hint" style="margin:0 0 4px" for="bp'+i+'">'+t('bPhoneL')+'</label><input type="tel" id="bp'+i+'" data-i="'+i+'" data-f="phone" value="'+esc(p.phone||'')+'" placeholder="+33 6 …"></div>'+
-        '</div></div>';
+        '</div>'+
+        '<div style="margin-top:8px"><label class="hint" style="margin:0 0 4px" for="bn'+i+'">'+t(p.kind === 'letter' ? 'bNotesL' : 'bNotes')+'</label><textarea id="bn'+i+'" data-i="'+i+'" data-f="notes" style="min-height:70px">'+esc(p.notes||'')+'</textarea></div></div>';
     }).join('');
   }
   var h = '<div class="card intro"><h1>'+t('bTitle')+'</h1><p class="sub">'+t('bHello',{first:esc(first())})+'</p>'+
@@ -846,7 +865,7 @@ function renderBenef(){
     list.forEach(function(p,i){ var m = document.getElementById('bm'+i); if (!m) return;
       m.textContent = !String(p.email||'').trim() ? t('bNeed') : emailOk(p.email) ? '' : t('bBad'); });
   }
-  $$('#app input[data-i]').forEach(function(el){
+  $$('#app input[data-i], #app textarea[data-i]').forEach(function(el){
     el.addEventListener('input', function(){ list[+el.getAttribute('data-i')][el.getAttribute('data-f')] = el.value; prog();
       try { localStorage.setItem(BKEY, JSON.stringify(list)); flash(t('savedT')); } catch(e){} });
   });
@@ -869,7 +888,7 @@ function renderBenef(){
         $('#err').innerHTML = '<div class="'+(miss?'err':'ok')+'" style="margin-top:0">'+(miss?t('bSavedMiss',{n:miss}):t('bSaved'))+'</div>';
       })
       .withFailureHandler(function(){ b.disabled = false; b.textContent = t('bSave'); $('#err').innerHTML = '<div class="err">'+t('fail')+'</div>'; })
-      .saveContacts(D.token, list.map(function(p){ return { id: p.id || '', name: p.name, org: p.org || '', kind: p.kind, email: (p.email||'').trim(), phone: (p.phone||'').trim(), how: p.how || '' }; }));
+      .saveContacts(D.token, list.map(function(p){ return { id: p.id || '', name: p.name, org: p.org || '', kind: p.kind, email: (p.email||'').trim(), phone: (p.phone||'').trim(), notes: (p.notes||'').trim(), how: p.how || '' }; }));
   };
   prog();
 }
@@ -920,6 +939,7 @@ function piecesBlock(){
     h += '<div class="opt" style="display:block;cursor:default;background:#FBFAF7;margin-top:10px"><div style="display:flex;justify-content:space-between;gap:10px"><b>'+esc(pc.n)+'</b>'+
       '<span style="font-size:13px;color:'+(pc.st==='signed'?'var(--sage)':'var(--ink-2)')+'">'+(pc.st==='signed'?t('pcDone'):t('pcTodo'))+'</span></div>';
     if (pc.st !== 'signed') h += (pc.hasFile ? '<div class="field"><button class="btn ghost" data-view="'+pc.k+'">'+t('pcView')+'</button><div class="pdfbox hide" id="pv_'+pc.k+'" style="margin-top:8px"></div><p class="note" id="pd_'+pc.k+'"></p></div>' : '')+
+      (pc.cs ? '<p class="note" style="margin-top:10px">'+t('cs_hint')+'</p>' : '')+
       '<div class="field"><label class="drop" for="pf_'+pc.k+'"><b>'+t('fileBtn')+'</b><br><span class="note">'+t('fileBtn_h')+'</span></label><input type="file" id="pf_'+pc.k+'" data-up="'+pc.k+'" accept="image/*,application/pdf" multiple style="display:none"><div id="pm_'+pc.k+'" class="note"></div></div>';
     h += '</div>';
   });
@@ -1131,7 +1151,16 @@ render();
 /* sign.liaisonlawfirm.com — la page parle au moteur Apps Script par fetch, sans cookies Google. */
 var API_URL = 'https://script.google.com/macros/s/AKfycbyRvkQ95X14tLpMUXd2IhjngSEHiCIJvNME8VJMGZv3HE1u_JAp96MFxiFGyLMxGix9/exec';
 (function(){
+  var PRE = {};
+  function post(fn, args){
+    return fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow' })
+      .then(function(r){ return r.json(); });
+  }
   function call(fn, args, ok, ko){
+    var pk = fn + '|' + JSON.stringify(args);
+    if (PRE[pk]) { var pr = PRE[pk]; delete PRE[pk];
+      pr.then(function(res){ if (res && res.ok) { if (ok) ok(res.result); } else if (ko) ko(new Error((res && res.error) || 'Erreur')); }).catch(function(e){ if (ko) ko(e); });
+      return; }
     fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, credentials: 'omit', redirect: 'follow' })
       .then(function(r){ return r.json(); })
       .then(function(res){ if (res && res.ok) { if (ok) ok(res.result); } else if (ko) ko(new Error((res && res.error) || 'Erreur')); })
@@ -1150,8 +1179,21 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbyRvkQ95X14tLpMUXd2IhjngS
   if (!/^[A-Za-z0-9_-]{6,64}$/.test(tok)) tok = '';
   var url = API_URL + '?api=data&t=' + encodeURIComponent(tok) + (q.get('team') === '1' ? '&team=1' : '') + (q.get('form') === '1' ? '&form=1' : '');
   function start(d){ window.__D = d; var s = document.createElement('script'); s.text = document.getElementById('appcode').textContent; document.body.appendChild(s); }
+  /* Préchargement du PDF dès que l'on sait qu'il y en a un (en parallèle de l'affichage). */
+  function prefetch(d){
+    try { if (d && d.ok && d.hasPdf && (d.mode === 'review' || d.mode === 'sign')) { var k = 'pdfBase64|' + JSON.stringify([d.token]); if (!PRE[k]) PRE[k] = post('pdfBase64', [d.token]); } } catch(e){}
+  }
   if (!tok) return start({ ok: false });
-  fetch(url, { credentials: 'omit', redirect: 'follow' }).then(function(r){ return r.json(); }).then(start).catch(function(){ start({ ok: false }); });
+  /* Dernières données connues pour ce lien : affichage immédiat, puis mise à jour dès que la réponse arrive. */
+  var CK = 'lc:' + tok + ':' + (q.get('team') || '') + (q.get('form') || ''), cached = null, shown = false;
+  try { cached = localStorage.getItem(CK); } catch(e){}
+  if (cached) { try { var cd = JSON.parse(cached); if (cd && cd.ok) { prefetch(cd); start(cd); shown = true; } } catch(e){} }
+  fetch(url, { credentials: 'omit', redirect: 'follow' }).then(function(r){ return r.text(); }).then(function(txt){
+    var d = JSON.parse(txt);
+    if (d && d.ok) { try { localStorage.setItem(CK, txt); } catch(e){} } else { try { localStorage.removeItem(CK); } catch(e){} }
+    if (!shown) { prefetch(d); start(d); return; }
+    if (txt !== cached) { prefetch(d); start(d); }
+  }).catch(function(){ if (!shown) start({ ok: false }); });
 })();
 </script>
 
