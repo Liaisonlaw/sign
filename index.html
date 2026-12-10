@@ -370,6 +370,28 @@ Object.assign(TF.EN, {
   rv_acc_need: "Tick the confirmation box to continue.",
   dates_h: "Approximate. The visa can cover up to 3 years."
 });
+Object.assign(TF.FR, {
+  lh_h: "Un deal memo sur papier à en-tête a beaucoup plus de poids dans le dossier. Comment souhaitez-vous procéder ?",
+  lh_us: "Préparez-le pour moi sur mon papier à en-tête", lh_us_h: "Joignez une page vierge de votre papier à en-tête, au format Word de préférence (sinon PDF, ou simplement votre logo). Vous n'aurez plus qu'à imprimer et signer.",
+  lh_self: "Je l'imprimerai moi-même sur mon papier à en-tête", lh_self_h: "Au moment de signer, vous pourrez aussi télécharger la version Word pour la coller dans votre modèle, sans modifier le texte.",
+  lh_no: "Je n'ai pas de papier à en-tête",
+  lh_need: "Indiquez comment vous souhaitez procéder pour le papier à en-tête (et joignez le fichier si vous voulez que nous le préparions).",
+  ty_lh_self: "<b>Papier à en-tête :</b> vous imprimerez vous-même le deal memo sur votre papier à en-tête au moment de signer. Si vous changez d'avis, vous pourrez nous l'envoyer sur la page de relecture.",
+  ty_lh_none: "<b>Papier à en-tête :</b> pas de souci, le deal memo sera imprimé sur papier blanc.",
+  sg1_self: "<b>Imprimez le deal memo sur votre papier à en-tête.</b> Si vous utilisez un modèle Word, téléchargez la version Word ci-dessous et collez le texte sans le modifier.",
+  sg3_none: "Envoyez-nous la version signée, <b>au choix</b> : une photo nette de chaque page prise avec votre téléphone, <b>ou</b> le scan (PDF) du document signé."
+});
+Object.assign(TF.EN, {
+  lh_h: "A deal memo on letterhead carries much more weight in the petition. How would you like to proceed?",
+  lh_us: "Prepare it for me on my letterhead", lh_us_h: "Attach a blank page of your letterhead, preferably as a Word file (otherwise PDF, or simply your logo). You'll just have to print and sign.",
+  lh_self: "I'll print it myself on my letterhead", lh_self_h: "When you sign, you can also download the Word version to paste into your template, without changing the text.",
+  lh_no: "I don't have a letterhead",
+  lh_need: "Tell us how you'd like to handle the letterhead (and attach the file if you'd like us to prepare it).",
+  ty_lh_self: "<b>Letterhead:</b> you'll print the deal memo yourself on your letterhead when you sign. If you change your mind, you can send it to us on the review page.",
+  ty_lh_none: "<b>Letterhead:</b> no problem, the deal memo will be printed on plain paper.",
+  sg1_self: "<b>Print the deal memo on your letterhead.</b> If you use a Word template, download the Word version below and paste the text without changing it.",
+  sg3_none: "Send us the signed version, <b>either</b>: a clear photo of each page taken with your phone, <b>or</b> a scan (PDF) of the signed document."
+});
 function roleNote(){ return '<div class="card" style="background:var(--soft);font-size:14px;line-height:1.5">'+t('role_note',{c:esc(D.client.short)})+'</div>'; }
 /* Textes du lot E (10/12/2026) : photo sur téléphone / QR code sur ordinateur, papier à en-tête, Word. */
 Object.assign(T.FR, {
@@ -553,11 +575,14 @@ function renderForm(){
   h += '<div class="row">'+fld('signer_name', inp('signer_name','text',1,'autocomplete="name"'), {req:1})+fld('signer_title', inp('signer_title','text',1), {req:1, hint:'signer_title_h'})+'</div>';
   h += fld('company_name', inp('company_name','text',0,'autocomplete="organization"'), {hint:'company_name_h', req:1});
   h += '<div class="field" style="margin-top:-6px"><label class="opt"><input type="checkbox" name="independent" id="independent"><span>'+t('indep')+'</span></label></div>';
-  h += '<div class="field" id="f_letterhead"><label class="lbl" for="lhFile">'+t('lh')+' <span class="req">*</span></label><span class="hint">'+t('lh_h')+'</span>'+
-    (D.answers && D.answers.letterhead_file ? '<p class="ok" style="margin:6px 0">'+t('lh_keep')+'</p>' : '')+
-    '<input type="file" id="lhFile" accept=".docx,.doc,.odt,application/pdf,image/png,image/jpeg">'+
-    '<label class="opt" style="margin-top:8px"><input type="checkbox" id="lhOk"'+(D.answers && D.answers.letterhead_ok ? ' checked' : '')+'><span>'+t('lh_ok')+'</span></label>'+
-    '<label class="opt" style="margin-top:8px"><input type="checkbox" id="lhNone"'+(D.answers && D.answers.letterhead_none ? ' checked' : '')+'><span>'+t('lh_none')+'</span></label></div>';
+  h += '<div class="field" id="f_letterhead"><span class="lbl">'+t('lh')+' <span class="req">*</span></span><span class="hint">'+t('lh_h')+'</span>'+
+    '<label class="opt"><input type="radio" name="lh_choice" value="us"><span><b>'+t('lh_us')+'</b><br><span class="note">'+t('lh_us_h')+'</span></span></label>'+
+    '<div id="lhUs" class="hide" style="margin:6px 0 10px 28px">'+
+      (D.answers && D.answers.letterhead_file ? '<p class="ok" style="margin:6px 0">'+t('lh_keep')+'</p>' : '')+
+      '<input type="file" id="lhFile" accept=".docx,.doc,.odt,application/pdf,image/png,image/jpeg">'+
+      '<label class="opt" style="margin-top:8px"><input type="checkbox" id="lhOk"'+(D.answers && D.answers.letterhead_ok ? ' checked' : '')+'><span>'+t('lh_ok')+'</span></label></div>'+
+    '<label class="opt"><input type="radio" name="lh_choice" value="self"><span><b>'+t('lh_self')+'</b><br><span class="note">'+t('lh_self_h')+'</span></span></label>'+
+    '<label class="opt"><input type="radio" name="lh_choice" value="none"><span>'+t('lh_no')+'</span></label></div>';
   h += grp('addr', 'addr', '', {req:1});
   h += fld('street', inp('street','text',1,'autocomplete="street-address"'), {});
   h += '<div class="row3">'+fld('city', inp('city','text',1,'autocomplete="address-level2"'))+fld('state', inp('state','text',0,'autocomplete="address-level1"'))+fld('zip', inp('zip','text',0,'autocomplete="postal-code"'))+'</div>';
@@ -615,7 +640,7 @@ function collect(){
   });
   if (D.kind !== 'letter' && $('#plist')) {
     a.sign_as = a.independent ? 'individual' : 'company';
-    a.letterhead_none = !!($('#lhNone') && $('#lhNone').checked);
+    a.letterhead_none = a.lh_choice === 'none';
     a.projects_list = a.frequency === 'recurring' ? readProjects() : [];
     if (a.frequency === 'recurring') a.projects = a.projects_list.map(function(p, i){ return (i+1)+'. '+[p.name, p.desc].filter(String).join(' : '); }).join('\n');
   }
@@ -665,6 +690,7 @@ function load(){
              comp_currency: 'USD' };
   }
   if (D.kind !== 'letter' && base.sign_as === 'individual' && base.independent === undefined) base.independent = true;
+  if (D.kind !== 'letter' && !base.lh_choice) base.lh_choice = base.letterhead_file ? 'us' : (base.letterhead_none ? 'none' : undefined);
   fill(base);
   if (D.kind !== 'letter') drawProjects(base.projects_list);
 }
@@ -672,6 +698,7 @@ var saveTimer;
 function onChange(silent){
   var a = collect();
   toggle('f_company_name', !a.independent);
+  toggle('lhUs', a.lh_choice === 'us');
   var multi = a.frequency === 'recurring';
   toggle('f_plist', multi); toggle('f_projects', !multi); toggle('f_onewhere', !multi);
   toggle('f_frequency_other', a.frequency === 'other');
@@ -708,7 +735,7 @@ function required(a){
     r.push(['plist', pl.length > 0 && pl.every(function(p){ return (p.name || p.desc) && p.city && (p.tbd || p.start); })]);
   } else r.push(['projects', !!a.projects], ['loc_city', !!a.loc_city], ['start', !!a.start], ['end', !!a.end]);
   var lhHave = !!(D.answers && D.answers.letterhead_file) || !!($('#lhFile') && $('#lhFile').files && $('#lhFile').files[0]);
-  r.push(['letterhead', lhHave || !!a.letterhead_none]);
+  r.push(['letterhead', a.lh_choice === 'self' || a.lh_choice === 'none' || (a.lh_choice === 'us' && lhHave)]);
   return r.map(function(x){ return { k: x[0], ok: x[1] }; });
 }
 var NAMES = { addr:'addr' };
@@ -724,9 +751,10 @@ function submit(){
     if (el) { el.scrollIntoView({behavior:'smooth', block:'center'}); el.style.outline = '2px solid #B4432B'; el.style.outlineOffset = '4px'; el.style.borderRadius = '8px'; }
     return;
   }
-  var lhF = $('#lhFile') && $('#lhFile').files[0], lhOk = $('#lhOk') && $('#lhOk').checked;
+  var lhF = a.lh_choice === 'us' && $('#lhFile') && $('#lhFile').files[0], lhOk = $('#lhOk') && $('#lhOk').checked;
   if (lhF && !lhOk) { $('#err').innerHTML = '<div class="err">'+esc(t('lh_need_ok'))+'</div>'; return; }
-  if (D.answers && D.answers.letterhead_file && !lhF) { a.letterhead_file = D.answers.letterhead_file; }
+  if (a.lh_choice === 'us' && D.answers && D.answers.letterhead_file && !lhF) { a.letterhead_file = D.answers.letterhead_file; }
+  if (a.lh_choice !== 'us') { delete a.letterhead_file; delete a.letterhead_ok; }
   if (a.letterhead_file || lhF) { a.letterhead_ok = !!lhOk; a.letterhead_none = false; }
   var b = $('#sendBtn'); b.disabled = true; b.innerHTML = '<span class="spin"></span>'+t('sending');
   $('#err').innerHTML = '';
@@ -747,7 +775,7 @@ function sendAnswers(a, b){
       D.answers = a;
       window.scrollTo(0,0);
       $('#app').innerHTML = '<div class="card"><h1>'+esc(t('thanks',{first:first()}))+'</h1><p>'+t(D.kind==='letter'?'lthanks2':'thanks2')+'</p>'+
-        (D.kind !== 'letter' ? '<div style="background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:14px">'+t(a.letterhead_file ? 'ty_lh_yes' : 'ty_lh_no')+'</div>' : '')+
+        (D.kind !== 'letter' ? '<div style="background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:14px">'+t(a.letterhead_file ? 'ty_lh_yes' : a.lh_choice === 'self' ? 'ty_lh_self' : a.lh_choice === 'none' ? 'ty_lh_none' : 'ty_lh_no')+'</div>' : '')+
         '<p style="margin-top:18px"><button class="btn ghost" id="editBtn">'+t('edit')+'</button></p></div>';
       $('#editBtn').onclick = function(){ window.__showForm = true; renderForm(); fill(D.answers); onChange(true); };
     })
@@ -906,7 +934,7 @@ function renderReview(){
     D.changes.map(function(c,i){ return '<div style="display:grid;grid-template-columns:120px 1fr;gap:10px;padding:9px 12px;'+(i?'border-top:1px solid var(--soft-2);':'')+'font-size:15px"><span style="color:var(--muted)">'+esc(c[0][L]||c[0].FR)+'</span><span><s style="color:var(--muted)">'+esc(c[1])+'</s> → <b>'+esc(c[2])+'</b></span></div>'; }).join('')+'</div></div>';
   if (D.note) h += '<div class="field"><span class="lbl">'+t('rvNote')+'</span><div style="background:var(--soft);border-radius:8px;padding:10px 12px;white-space:pre-line">'+esc(D.note)+'</div></div>';
   var RA = D.answers || {};
-  if (D.kind !== 'letter' && !RA.letterhead_file) h += '<div class="field" id="rvLh" style="background:var(--soft);border-radius:10px;padding:14px"><b>'+t('rv_lh_t')+'</b><p class="note" style="margin:6px 0 10px">'+t('rv_lh')+'</p>'+
+  if (D.kind !== 'letter' && !RA.letterhead_file && RA.lh_choice !== 'none') h += '<div class="field" id="rvLh" style="background:var(--soft);border-radius:10px;padding:14px"><b>'+t('rv_lh_t')+'</b><p class="note" style="margin:6px 0 10px">'+t('rv_lh')+'</p>'+
     '<input type="file" id="rvLhFile" accept=".docx,.doc,.odt,application/pdf,image/png,image/jpeg">'+
     '<label class="opt" style="margin-top:8px;background:#fff"><input type="checkbox" id="rvLhOk"><span>'+t('lh_ok')+'</span></label>'+
     '<div style="margin-top:10px"><button class="btn ghost" id="rvLhBtn">'+t('rv_lh_btn')+'</button></div><div id="rvLhMsg"></div></div>';
@@ -989,8 +1017,11 @@ function renderSign(){
   if (D.hasPdf) h += '<div class="field"><div class="pdfbox" id="pdfbox"><p class="note" style="text-align:center">'+t('pdfLoading')+'</p></div><p class="note" id="pdfdl"></p></div>';
   var A = D.answers || {}, co = D.kind === 'letter' ? A.company_name : (A.sign_as === 'company' ? A.company_name : '');
   var s1k = (D.kind === 'letter' ? 'lsg1' : 'sg1') + (co ? '_co' : '');
+  if (D.kind !== 'letter' && A.lh_choice === 'self') s1k = co ? 'sg1_co' : 'sg1_self';
+  if (D.kind !== 'letter' && A.lh_choice === 'none') s1k = 'sg1';
   if (D.kind !== 'letter' && A.letterhead_in) s1k = 'sg1_lh';
-  h += '<ol class="steps">'+[s1k,'sg2','sg3'].map(function(k,i){ return '<li><b>'+(i+1)+'</b><span>'+t(k,{co:esc(co||'')})+'</span></li>'; }).join('')+'</ol>';
+  var s3k = (D.kind !== 'letter' && A.lh_choice === 'none') ? 'sg3_none' : 'sg3';
+  h += '<ol class="steps">'+[s1k,'sg2',s3k].map(function(k,i){ return '<li><b>'+(i+1)+'</b><span>'+t(k,{co:esc(co||'')})+'</span></li>'; }).join('')+'</ol>';
   h += '<div class="tips"><div>'+t('tip1')+'</div><div>'+t('tip2')+'</div><div>'+t('tip3')+'</div><div>'+t('tip4')+'</div></div>';
   h += '<p class="note">'+t('scanTip')+'</p>';
   if (!MOBILE) h += '<div class="field" style="display:flex;gap:16px;align-items:center;background:var(--soft);border-radius:10px;padding:14px"><div id="qr" style="flex:none;background:#fff;padding:6px;border-radius:6px"></div><div><b>'+t('camDesk_t')+'</b><p class="note" style="margin:6px 0 0">'+t('camDesk')+'</p></div></div>';
