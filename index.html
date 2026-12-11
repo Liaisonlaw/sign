@@ -206,7 +206,7 @@ FR: {
   sg2: "Signez et datez-le <b>à la main</b> (la signature électronique n'est pas acceptée).",
   sg3: "Envoyez-nous la version signée, <b>au choix</b> : une photo nette de chaque page prise avec votre téléphone, <b>ou</b> le scan (PDF) du document signé.",
   tip1: "☀️ Bonne lumière", tip2: "📄 Page bien à plat", tip3: "🔲 Les 4 coins visibles", tip4: "🔍 Aucun flou",
-  drop: "📷 Prendre une photo", drop_h: "Ouvre l'appareil photo de votre téléphone. Une photo par page.", orTxt: "ou", fileBtn: "📄 Choisir un fichier", fileBtn_h: "Le scan du document signé (PDF), ou des photos déjà prises.",
+  drop: "📷 Prendre une photo", drop_h: "Ouvre l'appareil photo de votre téléphone. Une photo par page.", orTxt: "ou", fileBtn: "📤 Déposer le document signé", fileBtn_h: "Depuis votre appareil : le scan (PDF) ou des photos déjà prises.",
   upload: "Envoyer le deal memo signé", uploading: "Envoi de la page {i}/{n}…",
   signedOk: "C'est reçu, merci ! {c} va contresigner et nous vous enverrons la version finale.",
   already: "Nous avons déjà reçu votre deal memo signé. Vous pouvez en envoyer une nouvelle version si besoin.",
@@ -317,7 +317,7 @@ EN: {
   sg2: "Sign and date it <b>by hand</b> (electronic signatures are not accepted).",
   sg3: "Send us the signed version, <b>either</b>: a clear photo of each page taken with your phone, <b>or</b> a scan (PDF) of the signed document.",
   tip1: "☀️ Good light", tip2: "📄 Page flat", tip3: "🔲 All 4 corners", tip4: "🔍 No blur",
-  drop: "📷 Take a photo", drop_h: "Opens your phone's camera. One photo per page.", orTxt: "or", fileBtn: "📄 Choose a file", fileBtn_h: "The scan of the signed document (PDF), or photos you already took.",
+  drop: "📷 Take a photo", drop_h: "Opens your phone's camera. One photo per page.", orTxt: "or", fileBtn: "📤 Upload the signed document", fileBtn_h: "From your device: the scan (PDF) or photos you already took.",
   upload: "Send the signed deal memo", uploading: "Uploading page {i}/{n}…",
   signedOk: "Received, thank you! {c} will countersign and we'll send you the final version.",
   already: "We've already received your signed deal memo. You can upload a new version if needed.",
@@ -895,6 +895,8 @@ function renderBenef(){
 
 /* ---------- affichage du PDF (servi par l'outil, jamais partagé sur Drive) ---------- */
 function b64ToBytes(b64){ var bin = atob(b64), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
+/* Le Word ne sert qu'à reporter le texte sur son propre papier : inutile si nous avons déjà placé son en-tête, ou s'il n'en a pas. */
+function wordUseful(){ var a = D.answers || {}; return !(a.letterhead_file && a.letterhead_ok) && !a.letterhead_in && a.lh_choice !== 'none'; }
 function getDocx(a){
   var old = a.textContent; a.textContent = '…';
   google.script.run.withSuccessHandler(function(b64){
@@ -911,7 +913,7 @@ function loadPdf(boxId, pieceKey, dlId){
       var url = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
       var dl = document.getElementById(dlId || 'pdfdl');
       if (dl) dl.innerHTML = '<a href="'+url+'" download="document.pdf">⬇️ '+t('dl')+'</a>' +
-        (!pieceKey && D.hasDocx ? ' · <a href="#" class="docxDl">⬇️ '+t('dlWord')+'</a> <span class="note">('+t('dlWord_h')+')</span>' : '') + ' · '+t('pdfMail');
+        (!pieceKey && D.hasDocx && wordUseful() ? ' · <a href="#" class="docxDl">⬇️ '+t('dlWord')+'</a> <span class="note">('+t('dlWord_h')+')</span>' : '') + ' · '+t('pdfMail');
       if (dl) Array.prototype.forEach.call(dl.querySelectorAll('.docxDl'), function(a){ a.onclick = function(e){ e.preventDefault(); getDocx(a); }; });
     } catch(e){}
     if (!window.pdfjsLib) { box.innerHTML = '<p class="note">'+t('pdfMail')+'</p>'; return; }
