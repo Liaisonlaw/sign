@@ -171,6 +171,10 @@ FR: {
   bSave: "Enregistrer", bSaved: "C'est enregistré, merci ! Nous contactons ces personnes. Vous pouvez revenir sur cette page à tout moment pour compléter la liste ou voir où en est chacun.",
   bSavedMiss: "C'est enregistré. Il manque encore {n} email(s) : nous ne pourrons pas contacter ces personnes tant qu'ils ne sont pas renseignés.",
   bNew: "Nouvelle",
+  bSendI: "Vous pouvez aussi <b>envoyer vous-même</b> à chaque personne le lien de son questionnaire (par mail, WhatsApp ou en copiant le message), et ouvrir sa page pour voir où elle en est.",
+  blTitle: "Son lien personnel", blMail: "✉️ Envoyer par mail", blWa: "WhatsApp", blCopy: "Copier le message", blOpen: "Ouvrir sa page ↗",
+  blNoLink: "Enregistrez la liste pour obtenir son lien personnel.", blNoMail: "Indiquez d'abord son email.", blSaveFirst: "Cliquez d'abord sur « Enregistrer » en bas de la page.",
+  blMailed: "Mail envoyé à {e} (depuis Liaison Law, avec le lien).", blWaDone: "WhatsApp ouvert avec le message — envoi noté.", blCopied: "Message copié, avec son lien — collez-le où vous voulez. Envoi noté.",
   bs_todo: "Pas encore contacté", bs_sent: "Questionnaire envoyé", bs_filled: "Réponses reçues", bs_review: "En relecture", bs_approved: "À signer", bs_signed: "Signé ✓",
   lTitle: "Votre lettre de recommandation pour {c}",
   li2: "Vous avez accepté de soutenir la demande de visa de {c} par une lettre de recommandation : merci ! <b>Nous avons déjà rédigé la lettre.</b> Il ne manque que ce que vous seul pouvez raconter : ce sont les questions ci-dessous.",
@@ -282,6 +286,10 @@ EN: {
   bSave: "Save", bSaved: "Saved, thank you! We'll contact these people. You can come back to this page any time to complete the list or see where each one stands.",
   bSavedMiss: "Saved. {n} email(s) are still missing: we can't contact these people until they are filled in.",
   bNew: "New",
+  bSendI: "You can also <b>send each person the link</b> to their questionnaire yourself (by email, WhatsApp or by copying the message), and open their page to see where they stand.",
+  blTitle: "Their personal link", blMail: "✉️ Send by email", blWa: "WhatsApp", blCopy: "Copy the message", blOpen: "Open their page ↗",
+  blNoLink: "Save the list to get their personal link.", blNoMail: "Enter their email first.", blSaveFirst: "Click “Save” at the bottom of the page first.",
+  blMailed: "Email sent to {e} (from Liaison Law, with the link).", blWaDone: "WhatsApp opened with the message — sending noted.", blCopied: "Message copied, with their link — paste it anywhere. Sending noted.",
   bs_todo: "Not contacted yet", bs_sent: "Questionnaire sent", bs_filled: "Answers received", bs_review: "Reviewing", bs_approved: "To sign", bs_signed: "Signed ✓",
   lTitle: "Your recommendation letter for {c}",
   li2: "You have agreed to support {c}'s visa petition with a recommendation letter: thank you! <b>We have already drafted the letter.</b> All that's missing is what only you can tell: those are the questions below.",
@@ -825,8 +833,66 @@ function sendAnswers(a, b){
 var BKEY = 'liaison-benef-' + (D.token || 'x');
 function benefList(){ return D.contacts || []; }
 function emailOk(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s||'').trim()); }
+/* Lien personnel de chaque signataire : le bénéficiaire peut l'envoyer lui-même et ouvrir sa page. */
+function inviteMsg(p){
+  var fr = (p.lang || 'FR') !== 'EN', nm = String(p.name || '').split(' ')[0], me = first(), visa = (D.client && D.client.visa) || '', letter = p.kind === 'letter';
+  return fr
+    ? 'Bonjour ' + nm + ',\n\nJe prépare ma demande de visa ' + visa + ' pour les États-Unis avec le cabinet Liaison Law. ' +
+      (letter ? 'Pour la lettre de recommandation que vous avez accepté de signer, il ne manque que quelques réponses que vous seul pouvez donner, ici :\n'
+              : 'Pour le deal memo, il suffit de répondre à quelques questions (une dizaine de minutes), ici :\n') +
+      p.link + '\n\nMerci beaucoup !\n' + me
+    : 'Hi ' + nm + ',\n\nI\'m preparing my ' + visa + ' visa petition for the United States with Liaison Law. ' +
+      (letter ? 'For the recommendation letter you kindly agreed to sign, all we need are a few answers only you can give, here:\n'
+              : 'For the deal memo, you just need to answer a few questions (about ten minutes), here:\n') +
+      p.link + '\n\nThank you so much!\n' + me;
+}
+function linkBox(p, i){
+  if (!p.link) return '<p class="note" style="margin:10px 0 0">'+t('blNoLink')+'</p>';
+  var sb = 'width:auto;padding:8px 13px;font-size:14px';
+  return '<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--soft-2)">'+
+    '<span class="hint" style="display:block;margin:0 0 6px">'+t('blTitle')+'</span>'+
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'+
+      '<button class="btn" style="'+sb+'" data-bl="mail" data-i="'+i+'">'+t('blMail')+'</button>'+
+      '<button class="btn ghost" style="'+sb+'" data-bl="wa" data-i="'+i+'">'+t('blWa')+'</button>'+
+      '<button class="btn ghost" style="'+sb+'" data-bl="copy" data-i="'+i+'">'+t('blCopy')+'</button>'+
+      '<a href="'+esc(p.link)+'" target="_blank" rel="noopener" style="font-size:14px">'+t('blOpen')+'</a>'+
+    '</div><div class="note" id="bl'+i+'" style="margin-top:6px"></div></div>';
+}
+function bindLinks(list){
+  $$('[data-bl]').forEach(function(b){ b.onclick = function(e){
+    e.preventDefault();
+    var i = +b.getAttribute('data-i'), p = list[i], how = b.getAttribute('data-bl'), msg = document.getElementById('bl'+i);
+    if (!p || !p.id || !p.link) return;
+    var dirty = false; try { dirty = !!localStorage.getItem(BKEY); } catch(_){}
+    if (how === 'mail') {
+      if (!emailOk(p.email)) { msg.innerHTML = '<span style="color:var(--red)">'+t('blNoMail')+'</span>'; return; }
+      if (dirty) { msg.innerHTML = '<span style="color:var(--red)">'+t('blSaveFirst')+'</span>'; return; }
+    }
+    var txt = inviteMsg(p);
+    if (how === 'wa') {
+      var ph = String(p.phone || '').replace(/[^\d+]/g, '').replace(/^00/, '+').replace(/^\+/, '');
+      window.open('https:' + '/' + '/wa.me/' + (ph.length >= 8 ? ph : '') + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+    }
+    if (how === 'copy') {
+      var done = function(){ msg.textContent = t('blCopied'); };
+      try { navigator.clipboard.writeText(txt).then(done, function(){ window.prompt(t('blCopy'), txt); }); } catch(_){ window.prompt(t('blCopy'), txt); }
+    }
+    if (how === 'mail') { b.disabled = true; msg.innerHTML = '<span class="spin" style="border-color:#0E0E0E;border-right-color:transparent"></span>'+t('sending'); }
+    google.script.run.withSuccessHandler(function(r){
+        b.disabled = false;
+        if (r && r.st) { p.st = r.st; if (D._srv && D._srv[p.id]) D._srv[p.id].st = r.st; }
+        var line = how === 'mail' ? t('blMailed', {e: esc(p.email)}) : how === 'wa' ? t('blWaDone') : t('blCopied');
+        renderBenef();
+        var m2 = document.getElementById('bl'+i); if (m2) m2.innerHTML = '<span style="color:var(--sage)">'+line+'</span>';
+      })
+      .withFailureHandler(function(){ b.disabled = false; msg.innerHTML = '<span style="color:var(--red)">'+t('fail')+'</span>'; })
+      .benefInvite(D.token, p.id, how === 'wa' ? 'whatsapp' : how);
+  }; });
+}
 function renderBenef(){
-  try { var saved = JSON.parse(localStorage.getItem(BKEY) || 'null'); if (saved) D.contacts = saved; } catch(e){}
+  if (!D._srv) { D._srv = {}; (D.contacts || []).forEach(function(p){ if (p.id) D._srv[p.id] = p; }); }
+  try { var saved = JSON.parse(localStorage.getItem(BKEY) || 'null');
+    if (saved) D.contacts = saved.map(function(p){ var s = p.id && D._srv[p.id]; if (s) { p.link = s.link; p.lang = s.lang; p.st = s.st; } return p; }); } catch(e){}
   var list = benefList();
   function rowsOf(kind){
     return list.map(function(p, i){ return [p, i]; }).filter(function(x){ return x[0].kind === kind; }).map(function(x){
@@ -839,11 +905,12 @@ function renderBenef(){
           '<div><label class="hint" style="margin:0 0 4px" for="be'+i+'">'+t('bEmail')+' <span class="req">*</span></label><input type="email" id="be'+i+'" data-i="'+i+'" data-f="email" value="'+esc(p.email||'')+'" autocomplete="off" placeholder="nom@exemple.com"><div class="bmsg" id="bm'+i+'" style="font-size:13px;color:var(--red);margin-top:3px"></div></div>'+
           '<div><label class="hint" style="margin:0 0 4px" for="bp'+i+'">'+t('bPhoneL')+'</label><input type="tel" id="bp'+i+'" data-i="'+i+'" data-f="phone" value="'+esc(p.phone||'')+'" placeholder="+33 6 …"></div>'+
         '</div>'+
-        '<div style="margin-top:8px"><label class="hint" style="margin:0 0 4px" for="bn'+i+'">'+t(p.kind === 'letter' ? 'bNotesL' : 'bNotes')+'</label><textarea id="bn'+i+'" data-i="'+i+'" data-f="notes" style="min-height:70px">'+esc(p.notes||'')+'</textarea></div></div>';
+        '<div style="margin-top:8px"><label class="hint" style="margin:0 0 4px" for="bn'+i+'">'+t(p.kind === 'letter' ? 'bNotesL' : 'bNotes')+'</label><textarea id="bn'+i+'" data-i="'+i+'" data-f="notes" style="min-height:70px">'+esc(p.notes||'')+'</textarea></div>'+
+        linkBox(p, i)+'</div>';
     }).join('');
   }
   var h = '<div class="card intro"><h1>'+t('bTitle')+'</h1><p class="sub">'+t('bHello',{first:esc(first())})+'</p>'+
-    '<p>'+t('bI1')+'</p><p class="err" style="background:var(--ochre-bg);color:var(--ochre)">'+t('bMail')+'</p><p class="note">'+t('bPhone')+'</p>'+
+    '<p>'+t('bI1')+'</p><p>'+t('bSendI')+'</p><p class="err" style="background:var(--ochre-bg);color:var(--ochre)">'+t('bMail')+'</p><p class="note">'+t('bPhone')+'</p>'+
     '<div class="progress"><i id="prog"></i></div><p class="note" id="bprog" style="margin-top:6px"></p></div>';
   h += '<div class="card"><h2><span class="num">1</span>'+t('bMemos')+'</h2><p class="sub" style="margin-bottom:4px">'+t('bMemosS')+'</p>'+rowsOf('memo')+'</div>';
   h += '<div class="card"><h2><span class="num">2</span>'+t('bLetters')+'</h2><p class="sub" style="margin-bottom:4px">'+t('bLettersS')+'</p>'+rowsOf('letter')+'</div>';
@@ -857,7 +924,7 @@ function renderBenef(){
   h += '<div id="err"></div><div class="field"><button class="btn" id="bSave">'+t('bSave')+'</button></div>';
   h += piecesBlock();
   $('#app').innerHTML = h;
-  bindPieces();
+  bindPieces(); bindLinks(list);
   function prog(){
     var n = list.filter(function(p){ return emailOk(p.email); }).length;
     $('#prog').style.width = (list.length ? Math.round(100*n/list.length) : 0) + '%';
