@@ -100,6 +100,8 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
 var D = window.__D;
 var L = (D && D.lang) || 'FR';
 var KEY = 'liaison-dm-' + (D.token || 'x');
+/* Pré-remplissage par l'équipe : page ouverte avec ?team=1&prefill=1 depuis la fiche, avant toute réponse. */
+var PF = /[?&]prefill=1/.test(location.search) && D.ok && D.mode === 'form' && D.kind !== 'letter' && !D.answers;
 
 var T = {
 FR: {
@@ -171,6 +173,7 @@ FR: {
   bSave: "Enregistrer", bSaved: "C'est enregistré, merci ! Nous contactons ces personnes. Vous pouvez revenir sur cette page à tout moment pour compléter la liste ou voir où en est chacun.",
   bSavedMiss: "C'est enregistré. Il manque encore {n} email(s) : nous ne pourrons pas contacter ces personnes tant qu'ils ne sont pas renseignés.",
   bNew: "Nouvelle",
+  pfTitle: "Mode pré-remplissage (équipe Liaison)", pfIntro: "Remplissez ce que vous savez déjà, même partiellement, puis cliquez sur « Enregistrer le pré-remplissage ». Rien n'est généré et personne n'est prévenu : le signataire retrouvera ces réponses en ouvrant son lien, les complétera, cochera lui-même les confirmations et enverra.", pfSave: "Enregistrer le pré-remplissage", pfDone: "Pré-remplissage enregistré. Le signataire le retrouvera en ouvrant son lien. Vous pouvez fermer cette page.",
   bSendI: "Vous pouvez aussi <b>envoyer vous-même</b> à chaque personne le lien de son questionnaire (par mail, WhatsApp ou en copiant le message), et ouvrir sa page pour voir où elle en est.",
   blTitle: "Son lien personnel", blMail: "✉️ Envoyer par mail", blWa: "WhatsApp", blCopy: "Copier le message", blOpen: "Ouvrir sa page ↗",
   blNoLink: "Enregistrez la liste pour obtenir son lien personnel.", blNoMail: "Indiquez d'abord son email.", blSaveFirst: "Cliquez d'abord sur « Enregistrer » en bas de la page.",
@@ -286,6 +289,7 @@ EN: {
   bSave: "Save", bSaved: "Saved, thank you! We'll contact these people. You can come back to this page any time to complete the list or see where each one stands.",
   bSavedMiss: "Saved. {n} email(s) are still missing: we can't contact these people until they are filled in.",
   bNew: "New",
+  pfTitle: "Pre-fill mode (Liaison team)", pfIntro: "Fill in what you already know, even partially, then click “Save pre-fill”. Nothing is generated and nobody is notified: the signer will find these answers when opening their link, complete them, tick the confirmations themselves and submit.", pfSave: "Save pre-fill", pfDone: "Pre-fill saved. The signer will find it when opening their link. You can close this page.",
   bSendI: "You can also <b>send each person the link</b> to their questionnaire yourself (by email, WhatsApp or by copying the message), and open their page to see where they stand.",
   blTitle: "Their personal link", blMail: "✉️ Send by email", blWa: "WhatsApp", blCopy: "Copy the message", blOpen: "Open their page ↗",
   blNoLink: "Save the list to get their personal link.", blNoMail: "Enter their email first.", blSaveFirst: "Click “Save” at the bottom of the page first.",
@@ -654,6 +658,10 @@ function renderForm(){
   h += '<div id="err"></div><div class="field"><button type="submit" class="btn" id="sendBtn">'+t('send')+'</button></div>';
   h += '</div></form>';
   $('#app').innerHTML = h;
+  if (PF) {
+    var sb0 = $('#sendBtn'); sb0.type = 'button'; sb0.id = 'pfBtn'; sb0.textContent = t('pfSave'); sb0.onclick = savePf;
+    $('#app').insertAdjacentHTML('afterbegin', '<div class="card" style="background:var(--ochre-bg);border-color:var(--ochre)"><b>'+t('pfTitle')+'</b><p class="note" style="margin:6px 0 0;color:var(--ink-2)">'+t('pfIntro')+'</p></div>');
+  }
 
   load();
   $('#plAdd').onclick = function(){ var l = readProjects(), last = l[l.length-1] || {}; l.push({}); drawProjects(l); onChange(); };
@@ -720,7 +728,7 @@ function readProjects(){
 }
 function load(){
   var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
-  var base = saved || D.answers;
+  var base = saved || D.answers || D.prefill;
   if (!base && D.kind === 'letter') base = { signer_name: D.name, company_name: D.company, country: '' };
   if (!base) {
     base = { signer_name: D.name, company_name: D.company, country: 'United States',
@@ -781,7 +789,20 @@ function required(a){
   return r.map(function(x){ return { k: x[0], ok: x[1] }; });
 }
 var NAMES = { addr:'addr' };
+function savePf(){
+  var a = collect(), b = $('#pfBtn');
+  ['ack_o1', 'ack_agent', 'letterhead_file', 'letterhead_ok'].forEach(function(k){ delete a[k]; });
+  b.disabled = true; b.innerHTML = '<span class="spin"></span>'+t('sending');
+  google.script.run.withSuccessHandler(function(){
+      try { localStorage.removeItem(KEY); } catch(e){}
+      b.disabled = false; b.textContent = t('pfSave');
+      $('#err').innerHTML = '<div class="ok">'+t('pfDone')+'</div>';
+    })
+    .withFailureHandler(function(){ b.disabled = false; b.textContent = t('pfSave'); $('#err').innerHTML = '<div class="err">'+t('fail')+'</div>'; })
+    .savePrefill(D.token, a);
+}
 function submit(){
+  if (PF) return savePf();
   var a = collect();
   var miss = required(a).filter(function(r){ return !r.ok; });
   $$('.field').forEach(function(el){ el.style.outline = ''; });
