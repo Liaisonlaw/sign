@@ -167,7 +167,7 @@ FR: {
   bLetters: "Lettres de recommandation", bLettersS: "Les personnes qui attestent de votre parcours et de votre réputation.",
   bEmail: "Email", bPhoneL: "Téléphone", bPhoneH: "Avec l'indicatif : +33 6…, +1 310…",
   bNeed: "Email obligatoire", bBad: "Email incomplet",
-  bAdd: "+ Ajouter une personne", bAddT: "Ajouter une personne",
+  bAdd: "+ Ajouter une personne", bAddT: "Ajouter une personne", bAddM: "+ Ajouter un deal memo", bAddL: "+ Ajouter une lettre", bAddTM: "Ajouter un deal memo", bAddTL: "Ajouter une lettre de recommandation",
   bName: "Nom complet", bOrg: "Entreprise ou fonction", bType: "Elle signera…", bTypeM: "un deal memo", bTypeL: "une lettre de recommandation",
   bHow: "Comment la connaissez-vous ? (facultatif)", bAddOk: "Ajouter", bCancel: "Annuler",
   bSave: "Enregistrer", bSaved: "C'est enregistré, merci ! Nous contactons ces personnes. Vous pouvez revenir sur cette page à tout moment pour compléter la liste ou voir où en est chacun.",
@@ -283,7 +283,7 @@ EN: {
   bLetters: "Recommendation letters", bLettersS: "The people who vouch for your career and reputation.",
   bEmail: "Email", bPhoneL: "Phone", bPhoneH: "With the country code: +1 310…, +33 6…",
   bNeed: "Email required", bBad: "Incomplete email",
-  bAdd: "+ Add a person", bAddT: "Add a person",
+  bAdd: "+ Add a person", bAddT: "Add a person", bAddM: "+ Add a deal memo", bAddL: "+ Add a letter", bAddTM: "Add a deal memo", bAddTL: "Add a recommendation letter",
   bName: "Full name", bOrg: "Company or title", bType: "They will sign…", bTypeM: "a deal memo", bTypeL: "a recommendation letter",
   bHow: "How do you know them? (optional)", bAddOk: "Add", bCancel: "Cancel",
   bSave: "Save", bSaved: "Saved, thank you! We'll contact these people. You can come back to this page any time to complete the list or see where each one stands.",
@@ -350,7 +350,7 @@ var TF = { FR: {
   rv_lh_need: "Choisissez un fichier et cochez la case d'autorisation.",
   sg3: "Envoyez-nous la version signée, avec votre en-tête, <b>au choix</b> : une photo nette de chaque page prise avec votre téléphone, <b>ou</b> le scan (PDF) du document signé.",
   pl_t: "Vos projets avec {c}", pl_h: "Une fiche par projet. Si un projet n'a pas encore de date ou de lieu précis, cochez « dates à définir » ou indiquez une ville approximative.",
-  pl_name: "Nom ou type de projet", pl_name_ph: "Ex. : campagne printemps 2027, clip, festival…", pl_desc: "Ce que {c} y fera", pl_city: "Ville", pl_state: "État / pays",
+  pl_name: "Nom ou type de projet", pl_name_ph: "Ex. : campagne printemps 2027, clip, festival…", pl_desc: "Ce que {c} y fera", pl_city: "Ville", pl_state: "État / pays", pl_city2: "Ville {n}", pl_city_add: "+ Ajouter une ville",
   pl_start: "Début", pl_end: "Fin", pl_tbd: "Dates à définir", pl_add: "+ Ajouter un projet", pl_rm: "Retirer", pl_n: "Projet {n}", pl_need: "vos projets (nom, ville et dates de chaque projet)"
 }, EN: {
   company_name: "Your company", company_name_h: "Its legal name, as it appears on official documents, with the entity type (LLC, Inc.…).",
@@ -364,7 +364,7 @@ var TF = { FR: {
   rv_lh_need: "Choose a file and tick the authorization box.",
   sg3: "Send us the signed version, with your letterhead, <b>either</b>: a clear photo of each page taken with your phone, <b>or</b> a scan (PDF) of the signed document.",
   pl_t: "Your projects with {c}", pl_h: "One card per project. If a project has no fixed date or place yet, tick \"dates to be confirmed\" or give an approximate city.",
-  pl_name: "Project name or type", pl_name_ph: "E.g. spring 2027 campaign, music video, festival…", pl_desc: "What {c} will do on it", pl_city: "City", pl_state: "State / country",
+  pl_name: "Project name or type", pl_name_ph: "E.g. spring 2027 campaign, music video, festival…", pl_desc: "What {c} will do on it", pl_city: "City", pl_state: "State / country", pl_city2: "City {n}", pl_city_add: "+ Add a city",
   pl_start: "Start", pl_end: "End", pl_tbd: "Dates to be confirmed", pl_add: "+ Add a project", pl_rm: "Remove", pl_n: "Project {n}", pl_need: "your projects (name, city and dates of each project)"
 }};
 /* Textes du lot G (10/12/2026) : rôle du cabinet, exactitude. */
@@ -714,16 +714,26 @@ function drawProjects(list){
       '<div class="field"><label class="lbl">'+t('pl_desc',{c:esc(D.client.short)})+'</label><textarea data-pk="desc" style="min-height:70px">'+esc(p.desc||'')+'</textarea></div>'+
       '<div class="row"><div class="field"><label class="lbl">'+t('pl_city')+'</label><input type="text" data-pk="city" value="'+esc(p.city||'')+'"></div>'+
       '<div class="field"><label class="lbl">'+t('pl_state')+'</label><input type="text" data-pk="state" value="'+esc(p.state||'')+'"></div></div>'+
+      (p.more || []).map(function(m, k){
+        return '<div class="row pmore"><div class="field"><label class="lbl">'+t('pl_city2',{n:k+2})+'</label><input type="text" data-mk="city" value="'+esc(m.city||'')+'"></div>'+
+          '<div class="field"><label class="lbl">'+t('pl_state')+' <a href="#" class="note" data-mrm="'+i+':'+k+'" style="float:right">'+t('pl_rm')+'</a></label><input type="text" data-mk="state" value="'+esc(m.state||'')+'"></div></div>';
+      }).join('')+
+      '<p style="margin:2px 0 8px"><a href="#" class="note" data-madd="'+i+'">'+t('pl_city_add')+'</a></p>'+
       '<div class="row pdates'+(p.tbd ? ' hide' : '')+'"><div class="field"><label class="lbl">'+t('pl_start')+'</label><input type="date" data-pk="start" value="'+esc(p.start||'')+'"></div>'+
       '<div class="field"><label class="lbl">'+t('pl_end')+'</label><input type="date" data-pk="end" value="'+esc(p.end||'')+'"></div></div>'+
       '<label class="opt" style="margin-top:6px"><input type="checkbox" data-pk="tbd"'+(p.tbd ? ' checked' : '')+'><span>'+t('pl_tbd')+'</span></label></div>';
   }).join('');
   $$('[data-prm]', box).forEach(function(a){ a.onclick = function(e){ e.preventDefault(); var l = readProjects(); l.splice(+a.getAttribute('data-prm'), 1); drawProjects(l); onChange(); }; });
+  $$('[data-madd]', box).forEach(function(a){ a.onclick = function(e){ e.preventDefault(); var l = readProjects(), n = +a.getAttribute('data-madd'); l[n].more = (l[n].more || []).concat([{}]); drawProjects(l); onChange(); }; });
+  $$('[data-mrm]', box).forEach(function(a){ a.onclick = function(e){ e.preventDefault(); var l = readProjects(), x = a.getAttribute('data-mrm').split(':'); (l[+x[0]].more || []).splice(+x[1], 1); drawProjects(l); onChange(); }; });
   $$('[data-pk="tbd"]', box).forEach(function(c){ c.onchange = function(){ c.closest('.pcard').querySelector('.pdates').classList.toggle('hide', c.checked); }; });
 }
 function readProjects(){
   return $$('#plist .pcard').map(function(card){
-    var o = {}; $$('[data-pk]', card).forEach(function(el){ o[el.getAttribute('data-pk')] = el.type === 'checkbox' ? el.checked : el.value.trim(); }); return o;
+    var o = {}; $$('[data-pk]', card).forEach(function(el){ o[el.getAttribute('data-pk')] = el.type === 'checkbox' ? el.checked : el.value.trim(); });
+    /* Villes supplémentaires du projet ; une ligne vide est gardée tant que la fiche est ouverte (elle vient d'être ajoutée). */
+    o.more = $$('.pmore', card).map(function(r){ return { city: r.querySelector('[data-mk="city"]').value.trim(), state: r.querySelector('[data-mk="state"]').value.trim() }; });
+    return o;
   });
 }
 function load(){
@@ -933,10 +943,14 @@ function renderBenef(){
   var h = '<div class="card intro"><h1>'+t('bTitle')+'</h1><p class="sub">'+t('bHello',{first:esc(first())})+'</p>'+
     '<p>'+t('bI1')+'</p><p>'+t('bSendI')+'</p><p class="err" style="background:var(--ochre-bg);color:var(--ochre)">'+t('bMail')+'</p><p class="note">'+t('bPhone')+'</p>'+
     '<div class="progress"><i id="prog"></i></div><p class="note" id="bprog" style="margin-top:6px"></p></div>';
-  h += '<div class="card"><h2><span class="num">1</span>'+t('bMemos')+'</h2><p class="sub" style="margin-bottom:4px">'+t('bMemosS')+'</p>'+rowsOf('memo')+'</div>';
-  h += '<div class="card"><h2><span class="num">2</span>'+t('bLetters')+'</h2><p class="sub" style="margin-bottom:4px">'+t('bLettersS')+'</p>'+rowsOf('letter')+'</div>';
-  h += '<div class="card"><button class="btn ghost" id="bAddBtn">'+t('bAdd')+'</button>'+
-    '<div id="bAddBox" class="hide"><h2 style="margin-top:4px">'+t('bAddT')+'</h2>'+
+  /* Lettres masquées quand elles sont désactivées pour ce client (D.lettersOn === false), sauf s'il y en a déjà. */
+  var showL = D.lettersOn !== false || list.some(function(p){ return p.kind === 'letter'; });
+  h += '<div class="card" id="bSecM"><h2><span class="num">1</span>'+t('bMemos')+'</h2><p class="sub" style="margin-bottom:4px">'+t('bMemosS')+'</p>'+rowsOf('memo')+
+    '<div style="margin-top:14px"><button class="btn ghost" data-badd="memo">'+t('bAddM')+'</button></div></div>';
+  if (showL) h += '<div class="card" id="bSecL"><h2><span class="num">2</span>'+t('bLetters')+'</h2><p class="sub" style="margin-bottom:4px">'+t('bLettersS')+'</p>'+rowsOf('letter')+
+    '<div style="margin-top:14px"><button class="btn ghost" data-badd="letter">'+t('bAddL')+'</button></div></div>';
+  h += '<div class="card hide" id="bAddCard">'+
+    '<div id="bAddBox"><h2 style="margin-top:4px" id="bAddH">'+t('bAddT')+'</h2>'+
       '<div class="row">'+fld('nb_name', inp('nb_name'), {label:'bName', req:1})+fld('nb_org', inp('nb_org'), {label:'bOrg'})+'</div>'+
       grp('nb_type','bType', radios('nb_type', [['memo','bTypeM'],['letter','bTypeL']], 1))+
       '<div class="row">'+fld('nb_email', inp('nb_email','email'), {label:'bEmail', req:1})+fld('nb_phone', inp('nb_phone','tel'), {label:'bPhoneL', hint:'bPhoneH'})+'</div>'+
@@ -957,8 +971,17 @@ function renderBenef(){
     el.addEventListener('input', function(){ list[+el.getAttribute('data-i')][el.getAttribute('data-f')] = el.value; prog();
       try { localStorage.setItem(BKEY, JSON.stringify(list)); flash(t('savedT')); } catch(e){} });
   });
-  $('#bAddBtn').onclick = function(){ $('#bAddBox').classList.remove('hide'); this.classList.add('hide'); };
-  $('#bAddNo').onclick = function(e){ e.preventDefault(); $('#bAddBox').classList.add('hide'); $('#bAddBtn').classList.remove('hide'); };
+  /* Ajouter : le formulaire s'ouvre juste sous la rubrique choisie, avec le type déjà coché. */
+  $$('[data-badd]').forEach(function(b){ b.onclick = function(){
+    var ty = b.getAttribute('data-badd'), card = $('#bAddCard'), r = document.querySelector('input[name=nb_type][value="'+ty+'"]');
+    if (r) r.checked = true;
+    var tg = document.getElementById('f_nb_type'); if (tg) tg.classList.toggle('hide', !showL);
+    $('#bAddH').textContent = t(ty === 'letter' ? 'bAddTL' : 'bAddTM');
+    b.closest('.card').insertAdjacentElement('afterend', card);
+    card.classList.remove('hide'); card.scrollIntoView({behavior:'smooth', block:'start'});
+    var nm = document.getElementById('nb_name'); if (nm) nm.focus();
+  }; });
+  $('#bAddNo').onclick = function(e){ e.preventDefault(); $('#bAddCard').classList.add('hide'); };
   $('#bAddOk').onclick = function(e){
     e.preventDefault();
     var nm = $('#nb_name').value.trim(), em = $('#nb_email').value.trim(), ty = ($('input[name=nb_type]:checked')||{}).value;
